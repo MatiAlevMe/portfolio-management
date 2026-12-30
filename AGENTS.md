@@ -247,11 +247,11 @@ second handoff.
 - Examples, fixtures and demo data are synthetic. No real holdings, balances, accounts or people.
 - No credentials, tokens, keys, `.env` files or personal paths.
 - The conversation log is curated: private context from other repositories is removed before commit.
-- Run the secret scan before publishing:
+- Run the secret scan before publishing, with `gitleaks` installed locally:
 
 ```bash
-& 'E:\programs\gitleaks\gitleaks.exe' dir . --redact --no-banner
-& 'E:\programs\gitleaks\gitleaks.exe' git . --log-opts=--all --redact --no-banner
+gitleaks dir . --redact --no-banner
+gitleaks git . --log-opts=--all --redact --no-banner
 ```
 
 ## 16. Approval gates
