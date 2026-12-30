@@ -3,7 +3,7 @@
 Records published changes or changes ready to publish. It is not a work board: state lives in the
 active slug's handoff and history lives here.
 
-## Ready to publish — 2026-12-29
+## Published — 2026-12-29
 
 ### Added
 
@@ -35,3 +35,4 @@ active slug's handoff and history lives here.
   invariant.
 - The conversation export cannot use `--sanitize`: on OpenCode v2.7.0 it redacts every message. The
   transcript is curated by hand instead.
+- Published to `origin/main`; CI run `52667173527` on `main`: success.

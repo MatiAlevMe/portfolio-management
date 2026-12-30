@@ -116,7 +116,8 @@ One refinement: the allocation-sum tolerance was reduced from ±0.01% to an exac
 because in integer basis-point space the smallest deviation is already representable and any tolerance
 would break the funding invariant.
 
-### Pending
+### Outcome
 
-- Push to the remote and confirm the CI run: both require explicit authorization.
-- The web UI, deferred until after submission.
+The repository was published to `origin/main` with the authorization of the user, and the first CI run
+on `main` succeeded (`52667173527`, 21 s). The remaining work is the application itself, followed by the
+web UI as a separate unit.
