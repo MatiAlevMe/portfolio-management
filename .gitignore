@@ -21,3 +21,8 @@ coverage/
 # Local logs
 docs/logs/*.raw.json
 docs/logs/*.tmp.md
+
+# Browser test output
+test-results/
+playwright-report/
+blob-report/

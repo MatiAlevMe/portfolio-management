@@ -157,17 +157,17 @@ the domain through the alias decided in ADR-0007 and never reimplements the algo
 - **What:** `web/` application with React, Vite and Tailwind, and the scripts and TypeScript
   configuration it needs.
 - **How:** `web/index.html`, `web/vite.config.ts` (React plugin, Tailwind plugin, alias, `root`),
-  `web/tsconfig.json` with DOM libs, `jsx: react-jsx`, `moduleResolution: bundler` and the alias path,
-  `web/src/styles.css` with `@import 'tailwindcss'`. Scripts: `web:dev`, `web:build`, `web:preview`,
-  `web:typecheck`, `test:e2e`.
+  `web/tsconfig.app.json` (DOM libs, `jsx: react-jsx`, `moduleResolution: bundler`, alias path) and
+  `web/tsconfig.node.json` (Vite config and smoke), `web/src/styles.css` with `@import 'tailwindcss'`.
+  Scripts: `web:dev`, `web:build`, `web:preview`, `typecheck:web`, `test:e2e`.
 - **Dependencies and why:**
   - `react`, `react-dom`: the UI runtime, bundled into the static build only.
   - `vite`, `@vitejs/plugin-react`: dev server, HMR and production build.
   - `tailwindcss`, `@tailwindcss/vite`: styling without a second build step.
   - `@playwright/test`: the browser smoke, Chromium only.
   - `@types/react`, `@types/react-dom`: types for strict mode.
-- **Acceptance:** `npm ci` installs everything; `npm run web:build` emits `web/dist`; the root typecheck
-  covers both configurations.
+- **Acceptance:** `npm ci` installs everything; `npm run web:build` emits `web/dist`; the gate runs both
+  TypeScript configurations.
 - **Verification:** the build output and the emitted size in the handoff.
 
 #### T8.3 · Input adapter
@@ -178,7 +178,8 @@ the domain through the alias decided in ADR-0007 and never reimplements the algo
   domain, domain errors surfaced as messages instead of crashes.
 - **Acceptance:** `40.5%` becomes `4050` basis points; `1,000.00` dollars becomes `100000` cents; invalid
   input produces a message, never `NaN`.
-- **Verification:** Vitest tests in `tests/web/`, including the rejection cases.
+- **Verification:** Vitest tests colocated with the adapter in `web/src/lib/`, including the rejection
+  cases.
 
 #### T8.4 · Components
 

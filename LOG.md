@@ -172,3 +172,48 @@ Recorded in [`docs/work/portfolio-management/PLAN.md`](docs/work/portfolio-manag
 M4 is planned, not implemented: no dependency was installed, no browser was downloaded and no `web/`
 file exists. The work sits on `feat/web-ui` in its own worktree and was not pushed. The next step needs
 the user's authorization to add the UI dependencies.
+
+---
+
+## Session 2 (continued) — 2026-12-30 · M4 implementation
+
+**Context:** the user authorized the full implementation of M4, including the dependency install and the
+Chromium download, under the same restrictions: no publishing, no deployment, no rewriting of earlier
+ADRs.
+
+### User intervention
+
+The user approved installing the UI dependencies and downloading Chromium, and asked to continue the
+implementation in the same session.
+
+### Assistant response
+
+- Installed React, Vite, Tailwind, Playwright and their types; recorded the resolved versions and left
+  the lockfile in the change.
+- Ran the resolution spike before writing UI code: Vite resolved the domain alias and the library's
+  NodeNext `.js` specifiers to their `.ts` sources, so the fallback in ADR-0007 was not needed.
+- Built the adapter (prices to cents, percentages to basis points without floating point), the three
+  components and the container, seeded with the 40/60 example, and kept every computation in
+  `Portfolio.rebalance()`.
+- Added the Chromium smoke over the production build, the CI job, and the documentation that had to
+  change with the stack.
+
+### Technical issues found and resolved
+
+| Issue                                                                    | Resolution                                                                  |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| Vite 8 preview bound to `::1`, so the configured `127.0.0.1` URL failed  | Serve the preview with `--host 127.0.0.1` and keep the strict port          |
+| The smoke expected a `$1.00` residual after raising META to 550          | The page was right: sales are $1,100 and purchases $1,000, residual $100.00 |
+| `exactOptionalPropertyTypes` rejected `workers: undefined` in Playwright | Omit the property instead of setting it to `undefined`                      |
+
+### Confirmed decisions
+
+D17–D19 stand as planned. No new decision was needed: ADR-0007's alias resolved as expected and the
+page stays local.
+
+### Outcome
+
+The UI is implemented and the full gate is green in the worktree: 69 unit tests, one Chromium smoke,
+both typecheck configurations, lint, format, the domain build and the web build. An independent
+read-only review found no blocker or major defect; its nine minor findings were fixed in the same unit.
+Nothing was pushed and nothing was deployed. Integration still needs the user's authorization.

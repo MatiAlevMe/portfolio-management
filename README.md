@@ -4,8 +4,8 @@ A small, dependency-free portfolio management module: it holds a set of stock po
 allocation, and it recommends which stocks to buy and which to sell to reach that allocation.
 
 Built as a take-home exercise. The implementation is deliberately narrow: a pure domain library, a
-test suite that pins the behaviour, and a CLI that prints a rebalance. It does not connect to a broker
-and it never places an order.
+test suite that pins the behaviour, a CLI that prints a rebalance, and a small web page that edits the
+same inputs in the browser. It does not connect to a broker and it never places an order.
 
 ## What it does
 
@@ -14,6 +14,7 @@ and it never places an order.
 - `portfolio.rebalance()` returns the trades that move the portfolio to its target allocation:
   a monetary delta, a whole number of shares, and the resulting weights.
 - Validates prices, share counts and allocations instead of guessing.
+- Renders the recommendation in a local web page over the same library.
 
 ## Quickstart
 
@@ -24,6 +25,15 @@ npm run demo
 ```
 
 Requirements: Node 22 (see `.nvmrc`), npm.
+
+For the web page:
+
+```bash
+npm run web:dev                 # http://localhost:5173
+npm run web:build               # static build in web/dist
+npx playwright install chromium # once per machine
+npm run test:e2e                # Chromium smoke over the built page
+```
 
 ## Demo output
 
@@ -41,6 +51,17 @@ META    10    $500.00  $5,000.00  50.00%   40.00%  -$1,000.00  SELL 2 shares
 Sales: $1,000.00 | Purchases: $1,000.00 | Residual: $0.00
 Status: actions-required
 ```
+
+## Web interface
+
+`npm run web:dev` opens a page seeded with the same 40/60 example as the demo. It shows the holdings,
+lets a reviewer edit the last prices and the target weights, and prints the same summary and trade table
+as the CLI. The page calls `Portfolio.rebalance()` through the `@portfolio/domain` alias; the only code
+of its own is the text-to-domain adapter, which parses prices, shares and percentages before they reach
+the domain.
+
+The page runs entirely in the browser: no network, no persistence, no deployment. Publishing it needs a
+separate authorization, recorded in [ADR-0007](docs/adr/0007-web-ui-over-the-domain-library.md).
 
 ## Design at a glance
 
@@ -65,7 +86,8 @@ assignment is preserved verbatim in
 
 ```text
 src/          domain library and CLI demo
-tests/        unit and integration tests (Vitest)
+web/          React page over the library, plus its Chromium smoke
+tests/        domain and integration tests (Vitest; web tests sit next to the adapter)
 docs/         specification, architecture, decisions, guides and work slug
 scripts/      conversation-log export helper
 ```
@@ -82,10 +104,10 @@ scripts/      conversation-log export helper
 ## Scope
 
 In scope: allocation validation, portfolio valuation, rebalancing recommendations, edge cases, tests,
-and the documentation of the reasoning.
+the local web page over the same library, and the documentation of the reasoning.
 
 Out of scope: broker integration, live prices, cash balances, fractional shares, transaction fees,
-taxes, persistence, multi-currency, and any network I/O.
+taxes, persistence, multi-currency, any network I/O, and deploying the page.
 
 ## License
 

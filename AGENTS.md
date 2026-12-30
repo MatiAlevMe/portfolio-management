@@ -13,7 +13,9 @@ work lives in `docs/archive/`.
 holds stock positions and a target allocation, and it recommends the purchases and sales that align
 them. It is published as a take-home exercise.
 
-Stack: TypeScript (strict), Node 22, ESM, Vitest, oxlint and Prettier. Zero runtime dependencies.
+Stack: TypeScript (strict), Node 22, ESM, Vitest, oxlint and Prettier. The domain library has zero
+runtime dependencies; the browser application under `web/` adds React, Vite and Tailwind and is bundled
+separately.
 
 Do not invent architecture, data, metrics or results. If context is missing, stop and ask.
 
@@ -62,25 +64,30 @@ tests and examples use `AAPL`.
 
 ## 3. Commands
 
-| Component | Command                |
-| --------- | ---------------------- |
-| Install   | `npm ci`               |
-| Typecheck | `npm run typecheck`    |
-| Lint      | `npm run lint`         |
-| Format    | `npm run format:check` |
-| Test      | `npm test`             |
-| Build     | `npm run build`        |
-| Demo      | `npm run demo`         |
+| Component     | Command                 |
+| ------------- | ----------------------- |
+| Install       | `npm ci`                |
+| Typecheck     | `npm run typecheck`     |
+| Typecheck web | `npm run typecheck:web` |
+| Lint          | `npm run lint`          |
+| Format        | `npm run format:check`  |
+| Test          | `npm test`              |
+| Build         | `npm run build`         |
+| Web dev       | `npm run web:dev`       |
+| Web build     | `npm run web:build`     |
+| E2E           | `npm run test:e2e`      |
+| Demo          | `npm run demo`          |
 
 Gates:
 
-- **Fast gate (every unit):** `npm run lint && npm run typecheck && npm test`.
-- **Full gate (before `main`):** the fast gate plus `npm run format:check && npm run build`.
+- **Fast gate (every unit):** `npm run lint && npm run typecheck && npm run typecheck:web && npm test`.
+- **Full gate (before `main`):** the fast gate plus
+  `npm run format:check && npm run build && npm run test:e2e`.
 - A failing gate blocks integration. Never bypass it with `--no-verify`, skipped hooks or equivalent
   flags. CI on the integration branch is part of the gate once it exists.
 - There is no coverage threshold: tests are required to pin behaviour, not to hit a number.
-- There is no browser test in the MVP. If a UI is added later, Playwright Chromium smoke becomes part
-  of the full gate.
+- The browser smoke runs Chromium only and needs `npx playwright install chromium` once per machine.
+  It boots the production build, so it also verifies the bundle, not only the components.
 
 ## 4. Architecture and conventions
 
@@ -95,6 +102,12 @@ src/
 ├── rebalance.ts    pure rebalancing function and its result types
 ├── index.ts        public entry point
 └── cli/demo.ts     executable demonstration
+
+web/
+├── index.html      browser entry
+├── vite.config.ts  React, Tailwind and the domain alias
+├── src/            components, adapter and entry point
+└── e2e/            Playwright smoke
 ```
 
 Rules:
@@ -106,11 +119,14 @@ Rules:
 5. Domain errors are typed classes from `errors.ts`; never `throw new Error(string)` for a rule.
 6. `rebalance` is a pure function. `Portfolio` is a thin aggregate over it, not a second algorithm.
 7. Public API is exported from `src/index.ts`. Adding an export is a contract change: document it.
+8. The web app imports the domain only through `@portfolio/domain` (ADR-0007). `src/` never imports
+   from `web/`, and the adapter parses input without reimplementing any computation.
 
 ## 5. Coding standards
 
 - TypeScript `strict`, plus `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
-- ESM with explicit `.js` extensions on relative imports (NodeNext resolution).
+- ESM with explicit `.js` extensions on relative imports (NodeNext resolution). The web app uses
+  bundler resolution and extension-less imports; both configurations are checked by the gate.
 - `const` by default; `readonly` for fields that should not be reassigned.
 - Names in English; comments in English.
 - Formatting is Prettier's decision, not a discussion.
@@ -121,6 +137,8 @@ Rules:
 - Every rule in `docs/domains/portfolio/rebalancing.md` has at least one test.
 - Every validation error has a test that asserts the error type, not only the message.
 - Rounding, flooring and residual cash have explicit tests.
+- The text-to-domain adapter has unit tests for its parsing and rejection cases.
+- The browser smoke covers one critical flow: the page shows the CLI numbers and recomputes them.
 - A new behaviour without a test is an incomplete change.
 - Test names state the behaviour: `sells the excess when a position exceeds its target`.
 - Tests use synthetic data only.

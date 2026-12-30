@@ -11,12 +11,15 @@ align the two.
 
 ## Stack and architecture
 
-- Stack: TypeScript (strict), Node 22, ESM, Vitest, oxlint, Prettier. Zero runtime dependencies.
+- Stack: TypeScript (strict), Node 22, ESM, Vitest, oxlint, Prettier. The domain library has zero
+  runtime dependencies; the browser application under `web/` uses React, Vite and Tailwind.
 - Input: positions (symbol, shares, last price) and target weights (symbol, basis points).
 - Output: a rebalance result with a monetary delta, a whole number of shares, and the resulting
   weights.
-- Components: `Money`, `Stock`, `Position`, `Allocation`, `Portfolio`, `rebalance`.
-- Boundaries: no broker, no live prices, no persistence, no network, no clock.
+- Components: `Money`, `Stock`, `Position`, `Allocation`, `Portfolio`, `rebalance`, web adapter and
+  components.
+- Boundaries: no broker, no live prices, no persistence, no network, no clock. The web app runs
+  entirely in the browser and is not deployed.
 
 ```text
 Portfolio ──positions──> Position ──holds──> Stock ──price──> Money
@@ -24,6 +27,8 @@ Portfolio ──positions──> Position ──holds──> Stock ──price�
     └──allocations──> Allocation (stock, weightBps)
     │
     └──rebalance()──> RebalanceResult ──trades──> Trade (BUY/SELL/HOLD)
+
+web/ ──@portfolio/domain alias──> src/index.ts
 ```
 
 ## Domain
@@ -35,6 +40,7 @@ Portfolio ──positions──> Position ──holds──> Stock ──price�
 | `Allocation` | A target weight for a stock                          |
 | `Portfolio`  | Aggregate over positions and allocations             |
 | `rebalance`  | Pure computation of target values, deltas and trades |
+| `web/`       | Browser UI: text adapter and presentation only       |
 
 ## Current decisions
 
@@ -45,6 +51,8 @@ Portfolio ──positions──> Position ──holds──> Stock ──price�
 5. **Strict validation.** Invalid prices, share counts or allocations fail with typed errors.
 6. **No cash, no fees, no broker.** The module recommends; it never executes.
 7. **Positions are separate from stocks.** See ADR-0003 for the interpretation of the assignment.
+8. **One package, UI over the source.** The page imports the domain through an alias and adds no
+   computation of its own; it is local until deployment gets its own authorization. See ADR-0007.
 
 ## Workflow
 

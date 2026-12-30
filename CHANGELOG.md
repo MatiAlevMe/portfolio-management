@@ -3,6 +3,33 @@
 Records published changes or changes ready to publish. It is not a work board: state lives in the
 active slug's handoff and history lives here.
 
+## Unreleased — web UI (M4)
+
+### Added
+
+- Local web page under `web/`: React, Vite and Tailwind, seeded with the same 40/60 example as the demo.
+  Editable last prices and target weights, and the same summary and trade table as the CLI.
+- `@portfolio/domain` alias that resolves the domain from source, so the page and the CLI share one
+  implementation. Decision and alternatives in ADR-0007.
+- Text-to-domain adapter and model with 18 unit tests: prices into integer cents, percentages into
+  basis points without floating point, shares into integers, and a message instead of a crash for
+  invalid input.
+- Playwright Chromium smoke that boots the production build, asserts the CLI numbers, changes a price
+  and checks the recomputed residual.
+- CI job that installs Chromium and runs the smoke, and web typechecking in the gate job.
+
+### Changed
+
+- The fast gate now includes `npm run typecheck:web`; the full gate adds `npm run test:e2e`.
+- `AGENTS.md`, `PROJECT_CONTEXT.md`, the README and the development guide describe the two
+  configurations: NodeNext for the domain, bundler for the browser app.
+
+### Notes
+
+- Vite 8.4.6 resolved the domain's `.js` specifiers to their `.ts` sources through the alias, so the
+  `dist/` fallback was not needed.
+- The page is not deployed. Publishing it remains a separate gate with explicit authorization.
+
 ## Published — 2026-12-29
 
 ### Added

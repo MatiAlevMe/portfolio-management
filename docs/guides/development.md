@@ -16,24 +16,39 @@ the change that required it.
 
 ## Commands
 
-| Command                | What it does                                 |
-| ---------------------- | -------------------------------------------- |
-| `npm run lint`         | oxlint over `src` and `tests`                |
-| `npm run typecheck`    | `tsc --noEmit` with the strict configuration |
-| `npm test`             | Vitest, single run                           |
-| `npm run test:watch`   | Vitest in watch mode                         |
-| `npm run format:check` | Prettier check                               |
-| `npm run format`       | Prettier write                               |
-| `npm run build`        | `tsc -p tsconfig.build.json` into `dist/`    |
-| `npm run demo`         | Runs the CLI demo with `tsx`                 |
+| Command                 | What it does                                      |
+| ----------------------- | ------------------------------------------------- |
+| `npm run lint`          | oxlint over the sources, tests and web app        |
+| `npm run typecheck`     | `tsc --noEmit` with the strict Node configuration |
+| `npm run typecheck:web` | Typechecks the browser app and the Vite config    |
+| `npm test`              | Vitest, single run                                |
+| `npm run test:watch`    | Vitest in watch mode                              |
+| `npm run test:e2e`      | Playwright Chromium smoke over the built page     |
+| `npm run web:dev`       | Vite dev server on http://localhost:5173          |
+| `npm run web:build`     | Static build into `web/dist`                      |
+| `npm run web:preview`   | Serves `web/dist` on http://127.0.0.1:4173        |
+| `npm run format:check`  | Prettier check                                    |
+| `npm run format`        | Prettier write                                    |
+| `npm run build`         | `tsc -p tsconfig.build.json` into `dist/`         |
+| `npm run demo`          | Runs the CLI demo with `tsx`                      |
 
 ## Gates
 
-- **Fast gate, every unit:** `npm run lint && npm run typecheck && npm test`
-- **Full gate, before `main`:** the fast gate plus `npm run format:check && npm run build`
+- **Fast gate, every unit:** `npm run lint && npm run typecheck && npm run typecheck:web && npm test`
+- **Full gate, before `main`:** the fast gate plus
+  `npm run format:check && npm run build && npm run test:e2e`
 
 A failing gate blocks integration and publication. Never bypass it with `--no-verify`, skipped hooks or
-equivalent flags. CI runs the same fast gate on every push and pull request.
+equivalent flags. CI runs the fast gate and the browser smoke on every push and pull request.
+
+The smoke needs Chromium once per machine:
+
+```bash
+npx playwright install chromium
+```
+
+It serves the production build through `webServer`, so a broken alias or bundle fails the test instead
+of passing against the dev server.
 
 ## Branches and worktrees
 
@@ -50,7 +65,9 @@ equivalent flags. CI runs the same fast gate on every push and pull request.
 ## Adding a dependency
 
 Justify it in the commit message and, if it changes the architecture, in an ADR. Prefer the standard
-library and the existing toolchain. The runtime must stay dependency-free.
+library and the existing toolchain. The domain runtime must stay dependency-free; dependencies of the
+web app are bundled into its static build and may not be imported from `src/`. A dependency approved for
+one unit does not authorize another: ask again.
 
 ## Commit style
 
