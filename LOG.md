@@ -3,9 +3,10 @@
 Chronological record of the conversations that produced this repository. The evaluator explicitly asked
 for the conversations to be shared, so this file is part of the deliverable.
 
-**Coverage:** two sessions: 2026-12-29 (planning and implementation) and 2026-12-30 (M4 planning).
-The second session has no exported transcript yet. Messages after this entry are not recorded here; the
-next session appends its own entry.
+**Coverage:** sessions from 2026-12-29 and 2026-12-30: planning, M4 planning, M4 implementation,
+publication, and the closure of the slug. Only the first has an exported transcript in
+[`docs/logs/`](docs/logs/); the later ones are summarized here. Messages after this entry are not recorded
+here; the next session appends its own entry.
 
 **How to read it:** each entry refines a real exchange instead of pasting it. Confirmed decisions are
 separated from suggestions and open questions. The faithful transcript of the first session is
@@ -112,7 +113,7 @@ in force, and to record any decision that needed confirmation.
 
 ### Confirmed decisions
 
-D1–D16, recorded in [`docs/work/portfolio-management/PLAN.md`](docs/work/portfolio-management/PLAN.md).
+D1–D16, recorded in [`docs/archive/portfolio-management/PLAN.md`](docs/archive/portfolio-management/PLAN.md).
 One refinement: the allocation-sum tolerance was reduced from ±0.01% to an exact `10000` basis points,
 because in integer basis-point space the smallest deviation is already representable and any tolerance
 would break the funding invariant.
@@ -158,7 +159,7 @@ D17 — the UI consumes `@portfolio/domain` resolved to `src/index.ts`, in the s
 D18 — the UI stays local; deployment is a separate gate with explicit authorization.
 D19 — the browser smoke is Chromium only, one critical flow, part of the full gate and CI.
 
-Recorded in [`docs/work/portfolio-management/PLAN.md`](docs/work/portfolio-management/PLAN.md) and in
+Recorded in [`docs/archive/portfolio-management/PLAN.md`](docs/archive/portfolio-management/PLAN.md) and in
 [ADR-0007](docs/adr/0007-web-ui-over-the-domain-library.md).
 
 ### Open questions
@@ -239,3 +240,39 @@ The user authorized pushing `feat/web-ui`, running CI, integrating into `main` a
 
 M4 is published on `main`. The web page stays local by decision; deploying it and closing the slug are
 the user's next decisions. The branch and its worktree are removed after the merge.
+
+---
+
+## Session 3 — 2026-12-30 · Slug closure
+
+**Context:** M4 was published on `main`, the tree was clean and there was no active branch. The only open
+item was the user's decision between deploying the page, closing the slug or leaving it active.
+
+### User intervention
+
+The user asked the agent to open with that decision and to execute only the approved option, then chose
+to close and archive the slug.
+
+### Assistant response
+
+- Asked the decision with the question tool, closure first, deployment second, leaving it active third;
+  the answer was recorded instead of assumed.
+- Closed the handoff, moved the slug to `docs/archive/portfolio-management/` with `git mv`, and updated
+  `CHANGELOG.md`, `docs/README.md`, `ROADMAP.md` and this log.
+- Ran the fast gate, the full gate and the secret scan, then asked for authorization before publishing.
+
+### Questions and answers
+
+| Question                                        | Answer                                |
+| ----------------------------------------------- | ------------------------------------- |
+| What should this session do with the open item? | Close and archive the slug; no deploy |
+
+### Confirmed decisions
+
+- D20 — the slug closes on 2026-12-30. Deployment is not pursued; the page stays local by D18.
+- The CI action-major warning moves to `ROADMAP.md` as carried debt, so the archive does not hide it.
+
+### Outcome
+
+The slug is archived and the repository has no active work. New work starts as its own slug; the roadmap
+keeps the Phase 4 ideas and the carried debt.

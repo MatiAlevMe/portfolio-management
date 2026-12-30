@@ -44,6 +44,14 @@ paths (`README.md`, `docs/README.md`, `plans/`, `guides/`, `adr/`). They do not 
 `work/<slug>/` or `archive/` paths: those live only in this map. When a slug is archived, one row
 changes and no stable document breaks.
 
+## Archived work
+
+| Path                            | Slug                   | Closed     |
+| ------------------------------- | ---------------------- | ---------- |
+| `archive/portfolio-management/` | `portfolio-management` | 2026-12-30 |
+
+Frozen: read the archived `HANDOFF.md` for the final state, never edit it in place.
+
 ## Rules
 
 1. **Nothing new at the root of `docs/`.** Only `README.md`, `PROJECT_CONTEXT.md` and `ROADMAP.md`.

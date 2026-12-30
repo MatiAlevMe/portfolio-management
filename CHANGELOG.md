@@ -3,6 +3,23 @@
 Records published changes or changes ready to publish. It is not a work board: state lives in the
 active slug's handoff and history lives here.
 
+## Closed — 2026-12-30 · work slug archived
+
+### Changed
+
+- `docs/work/portfolio-management/` moved to `docs/archive/portfolio-management/` with `git mv`, so the
+  plan and the final handoff keep their history. The slug is frozen; new work starts in its own slug.
+- The handoff records the closure: the goal is met, deployment was declined by the user, and nothing
+  remains open for this slug.
+- `docs/README.md` lists the archived path, and `LOG.md` points its two plan links at the new location so
+  no cross-document link breaks.
+- The CI action-major warning was carried to `ROADMAP.md` before the archive was frozen.
+
+### Notes
+
+- Documentation only: no code, test, workflow or dependency changed. The page is still not deployed, by
+  the same decision that closed the slug (D18).
+
 ## Published — 2026-12-30 · web UI (M4)
 
 ### Added

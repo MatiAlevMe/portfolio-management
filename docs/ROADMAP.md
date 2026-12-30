@@ -54,6 +54,13 @@ no private context or personal data reached a commit.
 
 Each idea needs an owner, a scope and a decision before it is committed.
 
+## Carried debt
+
+Not a phase: maintenance that outlives a slug. Each item needs its own `chore` when it is picked up.
+
+- Bump `actions/checkout` and `actions/setup-node` majors: CI warns that v4 runs on Node 24. Carried
+  from the closed `portfolio-management` slug; do it in a commit that touches only the workflow.
+
 ## Out of scope for now
 
 - Broker integration, real orders, live market data.
