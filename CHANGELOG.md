@@ -3,7 +3,7 @@
 Records published changes or changes ready to publish. It is not a work board: state lives in the
 active slug's handoff and history lives here.
 
-## Unreleased — web UI (M4)
+## Published — 2026-12-30 · web UI (M4)
 
 ### Added
 
@@ -29,6 +29,8 @@ active slug's handoff and history lives here.
 - Vite 8.4.6 resolved the domain's `.js` specifiers to their `.ts` sources through the alias, so the
   `dist/` fallback was not needed.
 - The page is not deployed. Publishing it remains a separate gate with explicit authorization.
+- CI run `52811623235` on `feat/web-ui`: fast gate and Chromium smoke green. Integrated into `main` with
+  a fast-forward merge.
 
 ## Published — 2026-12-29
 

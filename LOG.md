@@ -217,3 +217,25 @@ The UI is implemented and the full gate is green in the worktree: 69 unit tests,
 both typecheck configurations, lint, format, the domain build and the web build. An independent
 read-only review found no blocker or major defect; its nine minor findings were fixed in the same unit.
 Nothing was pushed and nothing was deployed. Integration still needs the user's authorization.
+
+---
+
+## Session 2 (continued) — 2026-12-30 · M4 publication
+
+**Context:** the implementation passed review and the full gate, and the user authorized publishing and
+integrating it without deploying.
+
+### User intervention
+
+The user authorized pushing `feat/web-ui`, running CI, integrating into `main` and pushing it.
+
+### Assistant response
+
+- Pushed the branch and waited for both CI jobs: the fast gate and the Chromium smoke.
+- Recorded the published state, the CI run and a dated debt for the action-runtime warning.
+- Rebased onto `origin/main`, re-ran the gate, merged with a fast-forward and pushed `main`.
+
+### Outcome
+
+M4 is published on `main`. The web page stays local by decision; deploying it and closing the slug are
+the user's next decisions. The branch and its worktree are removed after the merge.
