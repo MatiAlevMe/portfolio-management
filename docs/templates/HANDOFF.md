@@ -1,75 +1,76 @@
 # HANDOFF — <SLUG>
 
-> Máximo ~175 líneas. No es bitácora: el detalle vive en `PLAN.md` o en las guías del slug.
+> Maximum ~175 lines. Not a logbook: detail lives in `PLAN.md` or the slug's guides.
 
-**Slug:** `<SLUG>` · **Actualizado:** `<DATE>` · **Sesión:** ...
-**Rama / base:** `<BRANCH>` · **Repos:** ...
+**Slug:** `<SLUG>` · **Status:** `active | pending | blocked | completed | cancelled | superseded`
+**Updated:** `<DATE>` · **Session:** ...
+**Branch / base:** `<BRANCH>` · **Repos:** ...
 
-## Objetivo
+## Goal
 
 ...
 
-## Estado actual
+## Current state
 
-- **Git:** ...
-- **Documentación:** ...
-- **Decisiones:** ...
-- **Pendiente inmediato:** ...
-- **Pendiente de autorización:** ...
+- **Git:**
+- **Documentation:**
+- **Decisions:**
+- **Immediate pending:**
+- **Pending authorization:**
 
-### Estado por fase
+### Phase status
 
-| Fase | Estado | Nota |
+| Phase | Status | Note |
 |---|---|---|
 | ... | ... | ... |
 
-### Deudas con fecha
+### Dated debt
 
-| Deuda | Revisión | Responsable | Criterio de cierre |
+| Debt | Review | Owner | Closure criterion |
 |---|---|---|---|
 | ... | ... | `<OWNER>` | ... |
 
-## Completado en esta sesión
+## Completed in this session
 
 - ...
 
-**No se tocó:** ...
+**Not touched:** ...
 
-## Verificación real
+## Real verification
 
-| Verificación | Resultado |
+| Verification | Result |
 |---|---|
 | ... | ... |
 
-**No verificado:** ...
+**Not verified:** ...
 
-## Problemas conocidos y bloqueos
+## Known issues and blockers
 
 1. ...
 
-## Siguiente acción
+## Next action
 
-`[manual: usuario]` — pasos, pantalla y evidencia que debe dejar. Si no hay acción manual, escribir
-«ninguna».
+`[manual: user]` — steps, screen and evidence the user must leave. If there is nothing manual, write
+"none".
 
-`[agente]` — una sola acción ejecutable.
+`[agent]` — a single executable action.
 
-## Criterios de aceptación pendientes
+## Pending acceptance criteria
 
 - [ ] ...
 
-## Prompt de continuación
+## Continuation prompt
 
 ```text
-Lee `AGENTS.md`, `docs/README.md` y el handoff del slug activo.
-Acción manual: <pasos o «ninguna»>.
-Acción de agente: <una sola acción>.
-Si el prompt y el handoff discrepan, manda el handoff. Confirma la acción manual antes de ejecutar.
+Read `AGENTS.md`, `docs/README.md` and the active slug's handoff.
+Manual action: <steps or "none">.
+Agent action: <a single action>.
+If the prompt and the handoff disagree, the handoff wins. Confirm the manual action before executing.
 ```
 
-## Referencias
+## References
 
 - Plan: `PLAN.md`
-- Contexto: `docs/PROJECT_CONTEXT.md`
+- Context: `docs/PROJECT_CONTEXT.md`
 - Roadmap: `docs/ROADMAP.md`
-- Reglas: `AGENTS.md`
+- Rules: `AGENTS.md`

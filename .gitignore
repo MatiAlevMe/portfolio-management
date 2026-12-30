@@ -1,22 +1,23 @@
-# Sistema y editor
+# System and editor
 .DS_Store
 Thumbs.db
 *.swp
 
-# Secretos
+# Secrets
 .env
 .env.*
 credentials/
 secrets/
 
-# Scratch local
+# Scratch
 docs/tmp/
 
-# Dependencias y artefactos
+# Dependencies and artifacts
 node_modules/
-vendor/
 dist/
-build/
 coverage/
+*.tsbuildinfo
 
-# Ajusta esta lista al stack del proyecto.
+# Local logs
+docs/logs/*.raw.json
+docs/logs/*.tmp.md

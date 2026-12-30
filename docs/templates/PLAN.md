@@ -1,66 +1,67 @@
 # PLAN — <SLUG>
 
-> Máximo ~300 líneas. Si no cabe, el trabajo son dos slugs.
+> Maximum ~300 lines. If it does not fit, the work is two slugs.
 
-**Slug:** `<SLUG>` · **Actualizado:** `<DATE>`
-**Repos objetivo:** `<REPO_URL>` · **Rama/base:** `<BRANCH>`
+**Slug:** `<SLUG>` · **Updated:** `<DATE>`
+**Target repos:** `<REPO_URL>` · **Branch/base:** `<BRANCH>`
 
-## Objetivo
+## Goal
 
-Describir el resultado esperado en una o dos frases.
+Describe the expected result in one or two sentences.
 
-## Alcance
+## Scope
 
-**Dentro:**
-
-- ...
-
-**Fuera:**
+**Inside:**
 
 - ...
 
-## Contexto que hay que leer
+**Outside:**
 
-- Reglas: `AGENTS.md`
-- Contexto: `docs/PROJECT_CONTEXT.md`
+- ...
+
+## Context to read
+
+- Rules: `AGENTS.md`
+- Context: `docs/PROJECT_CONTEXT.md`
 - Roadmap: `docs/ROADMAP.md`
-- Mapa de docs: `docs/README.md`
+- Docs map: `docs/README.md`
+- Approved spec: `docs/plans/`
 
-## Contexto técnico
+## Technical context
 
-Hechos del repositorio que el plan asume. Se verifican contra los archivos, no contra este texto.
+Facts the plan assumes. They are checked against the files, not against this text.
 
-| Hecho | Evidencia |
+| Fact | Evidence |
 |---|---|
 | ... | ... |
 
-## Decisiones cerradas
+## Closed decisions
 
 1. ...
 
-## Decisiones abiertas
+## Open decisions
 
 - ...
 
-## Estado por fase
+## Phase status
 
-El avance y la siguiente acción viven en `HANDOFF.md`.
+Progress and the next action live in `HANDOFF.md`.
 
-## Tareas
+## Tasks
 
 ### T1 · ...
 
-- **Qué:** ...
-- **Cómo:** ...
-- **Criterio de aceptación:** ...
-- **Verificación:** ...
+- **What:**
+- **How:**
+- **Acceptance criterion:**
+- **Verification:**
 
-## Riesgos
+## Risks
 
-| Riesgo | Impacto | Mitigación |
+| Risk | Impact | Mitigation |
 |---|---|---|
 | ... | ... | ... |
 
-## Registro
+## Record
 
-La bitácora de lo ejecutado vive en `CHANGELOG.md`. Este plan no acumula historia.
+The logbook of what was executed lives in `CHANGELOG.md`. This plan does not accumulate history.

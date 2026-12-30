@@ -1,81 +1,75 @@
-# <PROJECT_NAME>
+# portfolio-management
 
-Plantilla de documentación y workflow para repositorios asistidos por agentes. Es agnóstica al stack:
-no incluye código de aplicación, dependencias, CI ni datos privados.
+A small, dependency-free portfolio management module: it holds a set of stock positions and a target
+allocation, and it recommends which stocks to buy and which to sell to reach that allocation.
 
-## Qué incluye
+Built as a take-home exercise. The implementation is deliberately narrow: a pure domain library, a
+test suite that pins the behaviour, and a CLI that prints a rebalance. It does not connect to a broker
+and it never places an order.
 
-- `AGENTS.md` como única fuente de instrucciones.
-- Documentos base evergreen: `README.md`, `docs/PROJECT_CONTEXT.md`, `docs/ROADMAP.md` y
-  `docs/README.md`.
-- `BACKLOG.md` opcional para deuda, riesgos aceptados e ideas diferidas.
-- Unidad de trabajo `docs/work/<slug>/` con `PLAN.md` estable y `HANDOFF.md` reescrito cada sesión.
-- Plantillas de PLAN, HANDOFF, SESSION-START y REQ.
-- `docs/plans/` para especificaciones aprobadas y `docs/archive/` para trabajo congelado.
-- Módulos opcionales: `docs/guides/`, `docs/requirements/`, `docs/knowledge/` y `docs/domains/`.
-- Una guía de adopción, `ADOPTING.md`, y un slug de ejemplo ficticio.
+## What it does
 
-## Cómo usarla
+- Models a `Portfolio` as a collection of stock positions plus a collection of target allocations.
+- Each `Stock` exposes `currentPrice()`, which receives and remembers the last available price.
+- `portfolio.rebalance()` returns the trades that move the portfolio to its target allocation:
+  a monetary delta, a whole number of shares, and the resulting weights.
+- Validates prices, share counts and allocations instead of guessing.
 
-1. Crea un repositorio desde esta plantilla con **Use this template**, o copia el árbol sin importar
-   el historial.
-2. Sigue `ADOPTING.md` para reemplazar placeholders, configurar la identidad local y borrar lo que no
-   uses.
-3. Ejecuta el primer commit y publica solo con autorización.
+## Quickstart
 
-## Estructura
-
-```text
-.
-├── ADOPTING.md
-├── AGENTS.md
-├── BACKLOG.md
-├── CHANGELOG.md
-├── LICENSE
-├── README.md
-└── docs/
-    ├── README.md
-    ├── PROJECT_CONTEXT.md
-    ├── ROADMAP.md
-    ├── archive/
-    ├── plans/
-    ├── templates/
-    ├── work/example-feature/
-    ├── guides/
-    ├── requirements/
-    ├── knowledge/
-    └── domains/
+```bash
+npm ci
+npm test
+npm run demo
 ```
 
-## Principios de trabajo
+Requirements: Node 22 (see `.nvmrc`), npm.
 
-- La documentación versionada es la fuente de verdad; el chat no es estado.
-- `AGENTS.md` manda; los demás documentos apuntan a él.
-- Evergreen, vivo, estable, estado, histórico y congelado no se mezclan.
-- Solo `docs/README.md` conoce rutas concretas de `work/<slug>/` y `archive/`; los evergreen no las
-  repiten.
-- Cada tarea tiene un slug con plan estable y handoff reescrito.
-- Se distingue lo verificado de lo asumido.
-- Publicar, reescribir historial o tocar repos externos requiere autorización.
+## Design at a glance
 
-## Documentación
+| Concept | Responsibility |
+|---|---|
+| `Money` | Immutable amount in integer cents of a single currency |
+| `Stock` | A security and its last known price |
+| `Position` | A stock plus the number of shares held |
+| `Allocation` | A target weight for a symbol, in basis points |
+| `Portfolio` | Positions, allocations, totals and current weights |
+| `rebalance` | Pure function that computes target values, deltas and trades |
 
-- [`AGENTS.md`](AGENTS.md): reglas y comandos.
-- [`docs/README.md`](docs/README.md): mapa y naturaleza de los documentos.
-- [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md): contexto y decisiones estables.
-- [`docs/ROADMAP.md`](docs/ROADMAP.md): fases y criterios de cierre.
-- [`CHANGELOG.md`](CHANGELOG.md): cambios publicados o pendientes.
-- [`BACKLOG.md`](BACKLOG.md): deuda y riesgos aceptados (opcional).
-- [`ADOPTING.md`](ADOPTING.md): adaptación de la plantilla.
+Weights are basis points (`4000` = 40.00%) so that allocation arithmetic never touches floating point
+rounding. Target values are floored; the uninvested remainder is reported instead of hidden.
 
-## Licencia
+The reasoning behind each non-obvious choice lives in [`docs/adr/`](docs/adr/) and in
+[`docs/domains/portfolio/rebalancing.md`](docs/domains/portfolio/rebalancing.md). The original
+assignment is preserved verbatim in
+[`docs/plans/2026-12-29-portfolio-mvp.md`](docs/plans/2026-12-29-portfolio-mvp.md).
 
-MIT. Ver [`LICENSE`](LICENSE). La licencia cubre el contenido genérico de la plantilla; no cubre los
-datos, marcas o contenido que agregue cada proyecto.
+## Project layout
 
-## English summary
+```text
+src/          domain library and CLI demo
+tests/        unit and integration tests (Vitest)
+docs/         specification, architecture, decisions, guides and work slug
+scripts/      conversation-log export helper
+```
 
-A stack-agnostic documentation and workflow template for agent-assisted repositories. It includes
-AGENTS.md, evergreen project documents, work slugs with plans and handoffs, templates, and optional
-modules. Use it as a GitHub template or copy the tree, then follow ADOPTING.md. The template is
-MIT-licensed and does not include application code, CI, or private data.
+## Documentation
+
+- [`AGENTS.md`](AGENTS.md): rules and commands for agents working here.
+- [`docs/README.md`](docs/README.md): documentation map.
+- [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md): architecture and stable decisions.
+- [`docs/ROADMAP.md`](docs/ROADMAP.md): phases and exit criteria.
+- [`LOG.md`](LOG.md): chronological record of the conversations behind the code.
+- [`CHANGELOG.md`](CHANGELOG.md): published changes.
+
+## Scope
+
+In scope: allocation validation, portfolio valuation, rebalancing recommendations, edge cases, tests,
+and the documentation of the reasoning.
+
+Out of scope: broker integration, live prices, cash balances, fractional shares, transaction fees,
+taxes, persistence, multi-currency, and any network I/O.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).

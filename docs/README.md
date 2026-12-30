@@ -1,79 +1,72 @@
-# docs/ — mapa
+# docs/ — map
 
-Documentación del proyecto `<PROJECT_NAME>`. Si un documento no encaja en una de estas carpetas, no se
-escribe.
+Documentation for `portfolio-management`. If a document does not fit one of these locations, it is not
+written.
 
-| Carpeta / archivo | Qué contiene | Se lee… | Se actualiza |
+| Folder / file | Contains | Read… | Updated |
 |---|---|---|---|
-| `PROJECT_CONTEXT.md` | Qué es el proyecto, arquitectura y decisiones | siempre al empezar | cuando cambia la arquitectura o el contrato |
-| `ROADMAP.md` | Fases y trabajo futuro no comprometido | al planificar | al cerrar una fase |
-| `plans/` | Especificaciones aprobadas | al implementar | solo con autorización |
-| `work/` | `<slug>/PLAN.md` y `<slug>/HANDOFF.md` obligatorios; el resto es opcional | solo la tarea activa | cada sesión |
-| `templates/` | Plantillas de PLAN, HANDOFF, SESSION-START y REQ | al crear un documento | rara vez |
-| `archive/` | Trabajo cerrado o diferido, congelado | solo para consultar antecedentes | nunca |
-| `guides/` | Procedimientos de desarrollo, operación o uso | al ejecutar un procedimiento | cuando cambia el procedimiento |
-| `requirements/` | Especificaciones de features en curso | al implementar un feature | mientras el feature está abierto |
-| `knowledge/` | Lecciones, patrones, incidentes y referencia | al resolver un problema recurrente | cuando aparece una lección reutilizable |
-| `domains/` | Mapas técnicos por dominio o módulo | al cambiar un dominio | en el mismo commit que el cambio |
+| `PROJECT_CONTEXT.md` | What the project is, architecture and stable decisions | always at the start | when architecture or contract changes |
+| `ROADMAP.md` | Phases and future work not yet committed | when planning | when a phase closes |
+| `plans/` | Approved specifications, including the verbatim assignment | when implementing | only with authorization |
+| `work/` | `<slug>/PLAN.md` and `<slug>/HANDOFF.md`; the rest is optional | only the active task | every session |
+| `templates/` | PLAN, HANDOFF, SESSION-START, REQ and ADR templates | when creating a document | rarely |
+| `archive/` | Closed or deferred work, frozen | only for background | never |
+| `guides/` | Development, logging and operation procedures | when running a procedure | when the procedure changes |
+| `domains/` | Technical map of the portfolio domain and its algorithm | when changing the domain | in the same commit as the change |
+| `adr/` | Architecture decision records and their index | before changing a design | when a decision is made |
 
-## Naturaleza de los documentos
+## Nature of the documents
 
-| Documento | Naturaleza | Se actualiza |
+| Document | Nature | Updated |
 |---|---|---|
-| `AGENTS.md` | Evergreen | reglas y comandos |
-| `PROJECT_CONTEXT.md` | Evergreen | arquitectura o contrato |
-| `ROADMAP.md` | Evergreen | fases, no progreso |
-| `README.md` | Evergreen | uso o estructura; sin estado |
-| `docs/README.md` | Evergreen | estructura |
-| `templates/` | Evergreen | rara vez |
-| `guides/` | Vivo | cuando cambia el procedimiento |
-| `domains/` | Vivo | en el mismo commit que el cambio |
-| `plans/` | Estable/aprobado | solo con autorización |
-| `work/<slug>/PLAN.md` | Estable por slug (≤300 líneas) | cuando cambia el alcance |
-| `work/<slug>/HANDOFF.md` | Estado (≤175 líneas) | cada sesión |
-| `CHANGELOG.md` | Histórico | al publicar o cerrar |
-| `BACKLOG.md` | Deuda diferida | al abrir o cerrar un ítem |
-| `archive/` | Congelado | nunca |
-| `requirements/` | Transitorio | mientras el feature está abierto |
-| `knowledge/` | Memoria durable | cuando aparece una lección reutilizable |
-| `work/example-feature/` | Ejemplo | se borra al adaptar |
+| `AGENTS.md` | Evergreen | rules and commands |
+| `PROJECT_CONTEXT.md` | Evergreen | architecture or contract |
+| `ROADMAP.md` | Evergreen | phases, not progress |
+| `README.md` | Evergreen | usage or structure; no state |
+| `docs/README.md` | Evergreen | structure |
+| `templates/` | Evergreen | rarely |
+| `guides/` | Living | when the procedure changes |
+| `domains/` | Living | in the same commit as the change |
+| `plans/` | Stable/approved | only with authorization |
+| `adr/` | Stable | superseded, never rewritten |
+| `work/<slug>/PLAN.md` | Stable per slug (≤300 lines) | when scope changes |
+| `work/<slug>/HANDOFF.md` | State (≤175 lines) | every session |
+| `CHANGELOG.md` | Historical | when publishing or closing |
+| `LOG.md` | Historical | at the end of each session |
+| `docs/logs/` | Historical | when a session is exported |
+| `archive/` | Frozen | never |
 
-Los documentos evergreen no llevan estado, fechas de progreso, hashes ni pendientes. El estado vive
-en el handoff, lo histórico en `CHANGELOG.md` y lo cerrado en `archive/`.
+## Lifecycle and links
 
-## Ciclo de vida y enlaces
+Evergreen documents describe rules, structure or stable decisions. They may link, but only to stable
+paths (`README.md`, `docs/README.md`, `plans/`, `guides/`, `adr/`). They do not link to concrete
+`work/<slug>/` or `archive/` paths: those live only in this map. When a slug is archived, one row
+changes and no stable document breaks.
 
-Un documento evergreen describe reglas, estructura o decisiones estables. Puede enlazar, pero solo a
-rutas estables (`README.md`, `docs/README.md`, `plans/`, `guides/`). No enlaza a `work/<slug>/` ni a
-`archive/` con rutas concretas: esas rutas viven solo en este mapa. Si un slug se archiva, se
-actualiza una fila y ningún documento estable queda roto.
+## Rules
 
-La deuda que sobrevive a un slug no se archiva con él: se registra en `BACKLOG.md`, en la raíz, con
-responsable, fecha de revisión y criterio de cierre. Al cerrarse, se registra en `CHANGELOG.md` y se
-retira del backlog.
+1. **Nothing new at the root of `docs/`.** Only `README.md`, `PROJECT_CONTEXT.md` and `ROADMAP.md`.
+   `adr/` is the single, explicit exception, recorded in `AGENTS.md` §9.
+2. **One active slug per session.** Each slug has `PLAN.md` and `HANDOFF.md`; closing it moves it to
+   `archive/`, records it in `CHANGELOG.md` and updates this map.
+3. **Approved specifications live in `plans/`.** They are not rewritten without authorization.
+4. **`archive/` is frozen.** Its internal links are not updated.
+5. **ASCII slugs.**
+6. **No unnecessary personal data.**
+7. **Every document declares its nature.**
 
-## Reglas
+## Typical paths
 
-1. **Nada nuevo en la raíz de `docs/`.** Solo `README.md`, `PROJECT_CONTEXT.md` y `ROADMAP.md`.
-2. **Un slug activo por sesión.** Cada slug tiene `PLAN.md` y `HANDOFF.md`; al cerrarse se mueve a
-   `archive/`, se registra en `CHANGELOG.md` y se actualiza este mapa. Los pendientes se absorben en el
-   slug correspondiente o en `BACKLOG.md`.
-3. **Las especificaciones aprobadas viven en `plans/`.** No se reescriben sin autorización.
-4. **`archive/` se congela.** No se actualizan sus enlaces internos.
-5. **Slugs ASCII.**
-6. **Sin datos personales innecesarios.**
-7. **Cada documento declara su naturaleza.**
-
-## Recorridos típicos
-
-| Quiero… | Ruta |
+| I want to… | Path |
 |---|---|
-| Entender qué hace el proyecto | `PROJECT_CONTEXT.md` |
-| Retomar el trabajo activo | `work/<slug>/HANDOFF.md` |
-| Ver fases futuras | `ROADMAP.md` |
-| Crear un documento nuevo | `templates/PLAN.md` o `templates/HANDOFF.md` |
-| Consultar una especificación aprobada | `plans/` |
-| Ver lo que ya se hizo | `../CHANGELOG.md` |
+| Understand what the project does | `PROJECT_CONTEXT.md` |
+| Resume active work | `work/<slug>/HANDOFF.md` |
+| See future phases | `ROADMAP.md` |
+| Create a new document | `templates/PLAN.md` or `templates/HANDOFF.md` |
+| Understand a design decision | `adr/` |
+| Read the algorithm contract | `domains/portfolio/rebalancing.md` |
+| See what was done | `../CHANGELOG.md` |
+| Read the conversations | `../LOG.md` and `logs/` |
 
-> El estado y la siguiente acción viven en el `HANDOFF.md` del slug activo. Este mapa solo describe
-> qué existe, cuándo se lee y cuándo se actualiza.
+> State and the next action live in the active slug's `HANDOFF.md`. This map only describes what
+> exists, when it is read and when it is updated.

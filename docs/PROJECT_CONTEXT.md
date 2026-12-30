@@ -1,62 +1,75 @@
-# <PROJECT_NAME> — contexto
+# portfolio-management — context
 
-> Documento de entrada. El estado y la siguiente acción viven en `work/<slug>/HANDOFF.md`.
+> Entry document. State and the next action live in the active slug's handoff, located through
+> [`README.md`](README.md).
 
-## Qué es
+## What it is
 
-`<PROJECT_NAME>` es `<PROJECT_PURPOSE>`.
+`portfolio-management` is a portfolio management module for a personal investments and trading app. It
+holds a set of stock positions and a target allocation, and it recommends the purchases and sales that
+align the two.
 
-## Stack y arquitectura
+## Stack and architecture
 
-- Stack: `<STACK>`.
-- Entradas principales: describir qué recibe el proyecto.
-- Salidas principales: describir qué produce.
-- Componentes: describir los bloques principales.
+- Stack: TypeScript (strict), Node 22, ESM, Vitest, oxlint, Prettier. Zero runtime dependencies.
+- Input: positions (symbol, shares, last price) and target weights (symbol, basis points).
+- Output: a rebalance result with a monetary delta, a whole number of shares, and the resulting
+  weights.
+- Components: `Money`, `Stock`, `Position`, `Allocation`, `Portfolio`, `rebalance`.
+- Boundaries: no broker, no live prices, no persistence, no network, no clock.
 
-Ajustar esta sección al proyecto real.
+```text
+Portfolio ──positions──> Position ──holds──> Stock ──price──> Money
+    │
+    └──allocations──> Allocation (symbol, weightBps)
+    │
+    └──rebalance()──> RebalanceResult ──trades──> Trade (BUY/SELL/HOLD)
+```
 
-## Módulos o dominios
+## Domain
 
-| Módulo / dominio | Responsabilidad |
+| Module | Responsibility |
 |---|---|
-| Dominio A | Responsabilidad del dominio A. |
-| Dominio B | Responsabilidad del dominio B. |
+| `Stock` | A security and its last known price |
+| `Position` | A stock and the shares held |
+| `Allocation` | A target weight for a symbol |
+| `Portfolio` | Aggregate over positions and allocations |
+| `rebalance` | Pure computation of target values, deltas and trades |
 
-Si el proyecto no tiene dominios, borrar la tabla.
+## Current decisions
 
-## Decisiones vigentes
+1. **Source of truth.** Versioned code and documents are the source; chat is not state.
+2. **Money in integer cents.** Never floating point for amounts.
+3. **Weights in basis points.** `10000` basis points is 100%; allocation arithmetic stays integral.
+4. **Whole shares.** Decimal quantities are rejected; flooring and residual cash are explicit.
+5. **Strict validation.** Invalid prices, share counts or allocations fail with typed errors.
+6. **No cash, no fees, no broker.** The module recommends; it never executes.
+7. **Positions are separate from stocks.** See ADR-0003 for the interpretation of the assignment.
 
-1. **Fuente de verdad.** El código y los documentos versionados son la fuente; el chat no es estado.
-2. **Documentación separada del contenido.** Las reglas viven en `AGENTS.md`; las propuestas en
-   `docs/work/`; las especificaciones aprobadas en `docs/plans/`.
-3. **Unidad de trabajo.** Cada tarea tiene un slug con plan estable y handoff reescrito.
-4. **Privacidad.** Los datos sensibles viven fuera de Git.
-5. **Agnóstico al stack.** La plantilla no impone lenguaje, framework ni CI.
+## Workflow
 
-## Flujo de trabajo
+1. Plan.
+2. Implement one verifiable unit.
+3. Verify and record the real result.
+4. Rewrite the handoff.
 
-1. Planificar.
-2. Implementar una unidad verificable.
-3. Verificar y registrar el resultado real.
-4. Reescribir el handoff.
+## Where state lives
 
-## Dónde vive el estado
-
-| Qué | Dónde |
+| What | Where |
 |---|---|
-| Estado, verificación y siguiente acción | `docs/work/<slug>/HANDOFF.md` |
-| Hallazgos y decisiones del slug | `docs/work/<slug>/PLAN.md` |
-| Qué se hizo | `CHANGELOG.md` |
-| Fases y orden del trabajo | `docs/ROADMAP.md` |
-| Trabajo cerrado | `docs/archive/` |
+| State, verification and next action | the active slug's `HANDOFF.md` |
+| Findings and decisions of the slug | the active slug's `PLAN.md` |
+| What was done | `CHANGELOG.md` |
+| Phases and order of work | `ROADMAP.md` |
+| Conversations behind the code | `LOG.md` and `docs/logs/` |
+| Closed work | `docs/archive/` |
 
-## Criterios de una iteración confiable
+## Criteria for a reliable iteration
 
-- Los cambios son verificables y están documentados.
-- No se tocaron datos sensibles sin autorización.
-- Los enlaces relativos resuelven.
-- Las tablas Markdown son consistentes.
-- El handoff distingue lo verificado de lo asumido.
-- La siguiente acción es única y retomable en una sesión nueva.
+- Changes are verifiable and documented.
+- No sensitive data was touched without authorization.
+- Relative links resolve and Markdown tables are consistent.
+- The handoff separates verified from assumed.
+- The next action is single and resumable in a new session.
 
-Este documento describe lo estable. No lleva estado, fechas de progreso ni pendientes.
+This document describes what is stable. It carries no state, progress dates or pending items.

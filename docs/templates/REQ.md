@@ -1,37 +1,37 @@
 # REQ — <FEATURE_ID>
 
-**ID:** `<FEATURE_ID>` · **Tipo:** feature | mejora | corrección
-**Estado:** propuesto | aprobado | en curso | cerrado
-**Dueño:** `<OWNER>`
+**ID:** `<FEATURE_ID>` · **Type:** feature | improvement | fix
+**Status:** proposed | approved | in progress | closed
+**Owner:** `<OWNER>`
 
-## Problema
+## Problem
 
 ...
 
-## Alcance
+## Scope
 
-**Dentro:**
-
-- ...
-
-**Fuera:**
+**Inside:**
 
 - ...
 
-## Criterios de aceptación
+**Outside:**
+
+- ...
+
+## Acceptance criteria
 
 - [ ] ...
 
-## Dependencias
+## Dependencies
 
 - ...
 
-## Riesgos
+## Risks
 
-| Riesgo | Impacto | Mitigación |
+| Risk | Impact | Mitigation |
 |---|---|---|
 | ... | ... | ... |
 
-## Notas
+## Notes
 
 ...

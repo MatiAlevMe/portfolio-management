@@ -1,9 +1,13 @@
-# plans/ — especificaciones aprobadas
+# plans/ — approved specifications
 
-- Convención: `YYYY-MM-DD-<tema>.md`.
-- Una especificación por archivo.
-- Cada spec incluye alcance, criterios de aceptación, repos afectados y decisiones abiertas.
-- No se reescriben sin autorización.
-- Cuando el trabajo se cierra, se archivan en `../archive/`.
+- Convention: `YYYY-MM-DD-topic.md`.
+- One specification per file.
+- Every spec includes scope, acceptance criteria, affected repositories and open decisions.
+- Specifications are not rewritten without authorization.
+- When the work closes, they are archived in `../archive/`.
 
-Una spec no es un tablero de progreso. El estado vive en el handoff del slug.
+A spec is not a progress board. State lives in the active slug's handoff.
+
+| Spec | Topic |
+|---|---|
+| [`2026-12-29-portfolio-mvp.md`](2026-12-29-portfolio-mvp.md) | MVP scope, the verbatim assignment and the business rules |

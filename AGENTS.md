@@ -1,226 +1,281 @@
-# AGENTS.md — <PROJECT_NAME>
+# AGENTS.md — portfolio-management
 
-Reglas para agentes que trabajan en este repositorio. **Este es el único archivo de instrucciones.**
-Si encuentras otro (reglas de IDE, notas sueltas), está obsoleto: manda este.
-Es un documento evergreen: no lleva estado, fechas de progreso, hashes ni pendientes. El estado vive
-en el handoff del slug activo; lo histórico, en `CHANGELOG.md`; lo cerrado, en `docs/archive/`.
+Rules for agents working in this repository. **This is the only instruction file.** If you find another
+one (IDE rules, loose notes), it is obsolete: this file wins.
 
-## 0. Qué es este repositorio
+This is an evergreen document: it holds rules, contracts and conventions, never state, progress dates
+or hashes. State lives in the handoff of the active work slug; history lives in `CHANGELOG.md`; closed
+work lives in `docs/archive/`.
 
-`<PROJECT_NAME>` es `<PROJECT_PURPOSE>`.
+## 0. What this repository is
 
-Stack: `<STACK>`.
+`portfolio-management` is a portfolio management module for a personal investments and trading app: it
+holds stock positions and a target allocation, and it recommends the purchases and sales that align
+them. It is published as a take-home exercise.
 
-No inventar arquitectura, datos, métricas ni resultados. Si falta contexto, detenerse y preguntar.
+Stack: TypeScript (strict), Node 22, ESM, Vitest, oxlint and Prettier. Zero runtime dependencies.
 
-## 1. Reglas no negociables
+Do not invent architecture, data, metrics or results. If context is missing, stop and ask.
 
-| Regla | Detalle |
-|---|---|
-| **Fuente de verdad** | El código y los documentos versionados son la fuente; el chat no es estado. |
-| **No inventar datos** | No completar hechos, métricas, fechas, resultados ni tecnologías sin evidencia. |
-| **Commits atómicos** | Un cambio verificable por commit. |
-| **Push con aprobación** | Publicar, crear repos, cambiar visibilidad o tocar repos externos requiere autorización. |
-| **Sin secretos** | No commitear `.env`, credenciales, tokens, claves ni datos sensibles. |
-| **Archivos ≤ 1000 líneas** | Si un documento o script supera el límite, se justifica y se divide por responsabilidad. |
-| **Verificación real** | Distinguir lo ejecutado de lo asumido; no inventar resultados. |
-| **Preservar trabajo del usuario** | Investigar antes de borrar o sobrescribir archivos desconocidos. |
-| **Herramientas interactivas** | Si `gh` u otra herramienta queda esperando una passphrase, no intentes leer credenciales; pedile al usuario que la ejecute o que configure un token temporal. |
-| **Transporte Git** | Antes de diagnosticar SSH, verificá el transporte real con `git config --get core.sshcommand` y `git ls-remote origin`; `ssh -T` solo prueba OpenSSH y puede no ser el transporte que usa Git. Si `ls-remote` responde, el push funciona. |
-| **Documentación actualizada** | El cambio y su documentación van en el mismo commit cuando corresponda. |
+## 1. The assignment
 
-## 2. Stack y comandos
-
-| Componente | Comando |
-|---|---|
-| Instalar | `<INSTALL_COMMAND>` |
-| Desarrollo | `<DEV_COMMAND>` |
-| Pruebas | `<TEST_COMMAND>` |
-| Build | `<BUILD_COMMAND>` |
-
-Borrar las filas que no apliquen. Si un comando no existe, no inventarlo.
-
-## 3. Documentación
+Reproduced verbatim from the evaluator. It is the primary source of functional requirements and it must
+not be rewritten, translated or corrected. The same text is preserved in
+`docs/plans/2026-12-29-portfolio-mvp.md`.
 
 ```text
-AGENTS.md              reglas para agentes
-BACKLOG.md             deuda y riesgos aceptados (opcional)
-CHANGELOG.md           cambios publicados o pendientes
-README.md              entrada humana
-docs/
-├── README.md          mapa y naturaleza de los documentos
-├── PROJECT_CONTEXT.md qué es y decisiones estables
-├── ROADMAP.md         fases y criterios de cierre
-├── plans/             especificaciones aprobadas
-├── work/<slug>/       PLAN.md + HANDOFF.md del trabajo activo
-├── templates/         plantillas de documentos
-├── archive/           trabajo cerrado y congelado
-├── guides/            módulo opcional
-├── requirements/      módulo opcional
-├── knowledge/         módulo opcional
-└── domains/           módulo opcional
+You’re building a portfolio management module, part of a personal investments and trading app
+Construct a simple Portfolio class that has a collection of Stocks. Assume each Stock has a “Current Price” method that receives the last available price. Also, the Portfolio class has a collection of “allocated” Stocks that represents the distribution of the Stocks the Portfolio is aiming (i.e. 40% META, 60% APPL)
+Provide a portfolio rebalance method to know which Stocks should be sold and which ones should be bought to have a balanced Portfolio based on the portfolio’s allocation.
+Add documentation/comments to understand your thinking process and solution
+Important: If you use LLMs that’s ok, but you must share the conversations.
 ```
 
-Reglas:
+Requirements derived from it, and where each one is satisfied:
 
-1. Nada nuevo en la raíz de `docs/` salvo `README.md`, `PROJECT_CONTEXT.md` y `ROADMAP.md`.
-2. `PLAN.md` y `HANDOFF.md` son los dos únicos archivos obligatorios de cada slug.
-3. Las especificaciones aprobadas viven en `docs/plans/`.
-4. `docs/archive/` está congelado.
-5. Slugs ASCII.
-6. Sin datos personales innecesarios.
-7. Los hallazgos van al `PLAN.md` del slug; si no cambian alcance, criterio o riesgo, no se
-   archivan.
-8. El `CHANGELOG.md` registra cambios publicados, no trabajo en curso.
-9. Los documentos evergreen enlazan solo rutas estables. Las rutas concretas de `work/<slug>/` y
-   `archive/` viven solo en `docs/README.md`; un evergreen no las repite.
-10. La deuda que sobrevive a un slug se registra en `BACKLOG.md` con responsable, fecha de revisión y
-    criterio de cierre.
-11. **Tamaño acotado.** `PLAN.md` ≤300 líneas y `HANDOFF.md` ≤175; si no cabe, el trabajo son dos
-    slugs.
-12. **Estado sin mover carpetas.** Los slugs abiertos permanecen en `docs/work/<slug>/`; no se mueven
-    de carpeta al cambiar de estado. El estado normativo vive en la cabecera del `HANDOFF.md`.
-13. **Idea aprobada, trabajo pausado.** Una idea aprobada pero pausada se registra como slug
-    `pending`, con motivo y condición de revisión. No se crea un backlog paralelo ni carpetas por
-    estado. Un `pending` sin condición vigente se archiva o se cancela con motivo.
+| # | Requirement | Implementation |
+|---|---|---|
+| 1 | Portfolio holds a collection of stocks | `Portfolio` + `Position` |
+| 2 | Each stock exposes `currentPrice()` receiving the last price | `Stock.currentPrice(price?)` |
+| 3 | Portfolio holds a target allocation | `Portfolio.allocate()` + `Allocation` |
+| 4 | Rebalance tells what to sell and what to buy | `rebalance()` in `src/rebalance.ts` |
+| 5 | Documentation of the thinking process | `docs/adr/`, `docs/domains/`, `LOG.md` |
+| 6 | Shared LLM conversations | `LOG.md` + `docs/logs/` |
 
-El detalle está en `docs/README.md`.
+The assignment text writes `APPL`; the real ticker is `AAPL`. The verbatim quote keeps `APPL`; code,
+tests and examples use `AAPL`.
 
-## 4. Flujo de trabajo
+## 2. Non-negotiable rules
 
-**Arranque de sesión:** leer este archivo y `docs/README.md`. Si retomas trabajo en curso, abre
-`docs/work/<slug>/`, lee `PLAN.md` y `HANDOFF.md` y contrástalos con `git status` y `git log` antes
-de actuar. El handoff manda sobre la memoria de la conversación. Los prompts de
-[`docs/templates/SESSION-START.md`](docs/templates/SESSION-START.md) abren la sesión en modo plan o
-build; respetar el modo declarado.
+| Rule | Detail |
+|---|---|
+| **Source of truth** | Versioned code and documents are the source; chat is not state. |
+| **No invented data** | Never fill in facts, metrics, dates, results or technologies without evidence. |
+| **Atomic commits** | One verifiable change per commit. |
+| **Push requires approval** | Publishing, creating repositories or changing visibility needs explicit authorization. |
+| **No secrets** | No `.env`, credentials, tokens or keys. |
+| **Files ≤ 1000 lines** | If a file grows past it, justify and split it by responsibility. |
+| **Real verification** | Separate what was executed from what was assumed. Never report a result that was not observed. |
+| **Preserve user work** | Investigate before deleting or overwriting files you did not create. |
+| **Documentation travels with the change** | The change and its docs go in the same commit when they belong together. |
+| **Public repository** | Everything committed is public forever. Use synthetic examples only. |
 
-1. **Planificar:** leer `PROJECT_CONTEXT.md`, `ROADMAP.md` y el `PLAN.md` del slug. No tocar archivos
-   si la tarea es solo de planificación. Las decisiones de diseño —alcance, arquitectura,
-   estrategia— se resuelven antes de implementar.
-2. **Implementar:** una unidad verificable a la vez. Si el plan contradice el repositorio, detenerse
-   y explicar; no improvisar arquitectura.
-3. **Verificar:** ejecutar la verificación de la tarea y registrar el resultado real. Revisar el diff
-   en modo lectura y distinguir defectos confirmados de sospechas. Si el cambio es delicado,
-   verificar en una sesión aparte. La verificación es por entorno: lo validado en un sistema
-   operativo no se presume validado en otro, y las comparaciones binarias o raster se hacen contra una
-   referencia del mismo entorno. Si hace falta un entorno que no está disponible, se registra como
-   pendiente manual con su alcance y no se marca como hecho.
-4. **Handoff:** reescribir `HANDOFF.md` con estado, verificación real, siguiente acción única y prompt
-   de continuación. La siguiente acción va en dos líneas con dueño: `[manual: usuario]` —pasos y
-   evidencia— y `[agente]`; si no hay manual, se escribe «ninguna». El prompt declara en una línea la
-   acción manual y en otra la de agente, después de las lecturas, y ordena confirmar la manual antes de
-   ejecutar; si el prompt y el handoff discrepan, manda el handoff. La siguiente acción es una unidad
-   ejecutable, no una fecha: las obligaciones con fecha viven en «Deudas con fecha». El prompt
-   referencia el handoff y no duplica su estado.
-5. **Cerrar:** mover `docs/work/<slug>/` a `docs/archive/`, absorber los pendientes en el slug
-   correspondiente o en `BACKLOG.md`, registrar el cierre en `CHANGELOG.md` y actualizar
+## 3. Commands
+
+| Component | Command |
+|---|---|
+| Install | `npm ci` |
+| Typecheck | `npm run typecheck` |
+| Lint | `npm run lint` |
+| Format | `npm run format:check` |
+| Test | `npm test` |
+| Build | `npm run build` |
+| Demo | `npm run demo` |
+
+Gates:
+
+- **Fast gate (every unit):** `npm run lint && npm run typecheck && npm test`.
+- **Full gate (before `main`):** the fast gate plus `npm run format:check && npm run build`.
+- A failing gate blocks integration. Never bypass it with `--no-verify`, skipped hooks or equivalent
+  flags. CI on the integration branch is part of the gate once it exists.
+- There is no coverage threshold: tests are required to pin behaviour, not to hit a number.
+- There is no browser test in the MVP. If a UI is added later, Playwright Chromium smoke becomes part
+  of the full gate.
+
+## 4. Architecture and conventions
+
+```text
+src/
+├── errors.ts       typed domain errors
+├── money.ts        Money value object (integer cents, single currency)
+├── stock.ts        Stock: symbol + last known price
+├── position.ts     Position: Stock + shares
+├── allocation.ts   Allocation: symbol + weight in basis points
+├── portfolio.ts    Portfolio aggregate: positions, allocations, totals
+├── rebalance.ts    pure rebalancing function and its result types
+├── index.ts        public entry point
+└── cli/demo.ts     executable demonstration
+```
+
+Rules:
+
+1. The domain is pure: no network, no clock, no randomness, no file system.
+2. `Money` is the only representation of amounts. Never use `number` for money outside it.
+3. Weights are integer basis points summing to `10000`. Never use floating-point percentages.
+4. Share counts are integers. Fractional shares are out of scope and must be rejected.
+5. Domain errors are typed classes from `errors.ts`; never `throw new Error(string)` for a rule.
+6. `rebalance` is a pure function. `Portfolio` is a thin aggregate over it, not a second algorithm.
+7. Public API is exported from `src/index.ts`. Adding an export is a contract change: document it.
+
+## 5. Coding standards
+
+- TypeScript `strict`, plus `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
+- ESM with explicit `.js` extensions on relative imports (NodeNext resolution).
+- `const` by default; `readonly` for fields that should not be reassigned.
+- Names in English; comments in English.
+- Formatting is Prettier's decision, not a discussion.
+- No dependency is added without a stated reason and an ADR when it affects the architecture.
+
+## 6. Testing requirements
+
+- Every rule in `docs/domains/portfolio/rebalancing.md` has at least one test.
+- Every validation error has a test that asserts the error type, not only the message.
+- Rounding, flooring and residual cash have explicit tests.
+- A new behaviour without a test is an incomplete change.
+- Test names state the behaviour: `sells the excess when a position exceeds its target`.
+- Tests use synthetic data only.
+
+## 7. Documentation expectations
+
+| Document | Content | Nature |
+|---|---|---|
+| `README.md` | Overview, quickstart, layout | Evergreen |
+| `docs/PROJECT_CONTEXT.md` | Architecture and stable decisions | Evergreen |
+| `docs/ROADMAP.md` | Phases and exit criteria | Evergreen |
+| `docs/plans/` | Approved specifications, verbatim assignment | Stable |
+| `docs/domains/` | Domain map and algorithm contract | Living |
+| `docs/adr/` | Architectural decisions | Stable |
+| `docs/guides/` | Procedures (development, logging) | Living |
+| `docs/work/<slug>/` | Plan and handoff of the active work | State |
+| `LOG.md` | Chronological conversation record | Historical |
+| `CHANGELOG.md` | Published changes | Historical |
+
+Evergreen documents never carry state. Concrete paths of `docs/work/<slug>/` and `docs/archive/` live
+only in `docs/README.md`.
+
+Documentation language is English, including code comments and commit messages written for this repo.
+Conversation with the user may happen in Spanish; the logged record stays in English.
+
+## 8. Reasoning and comments
+
+The assignment asks to "add documentation/comments to understand your thinking process and solution".
+Interpret it as documenting engineering rationale, not as narrating the code:
+
+- Explain why a solution was chosen, which alternatives were considered and what it trades off.
+- Record business rules, assumptions and non-obvious behaviour.
+- Explain algorithm invariants, formulas and edge cases where the code cannot speak for itself.
+- Do not restate what the code already says. `// increment i` is noise.
+- Do not expose or reconstruct private chain-of-thought. Write concise, useful justifications.
+
+The durable version of that reasoning belongs in `docs/adr/` and `docs/domains/`; inline comments are
+for the local, non-obvious detail.
+
+## 9. Architectural decisions
+
+Significant decisions get an ADR in `docs/adr/` using the template in `docs/templates/ADR.md`:
+
+- Context: what forces the decision.
+- Decision: what was chosen, in one sentence.
+- Alternatives: what else was considered and why it lost.
+- Consequences: what becomes easier, what becomes harder, what is now constrained.
+- Rationale: why this is the right trade-off here.
+
+An ADR is never rewritten to match a later change. Supersede it with a new ADR that references the old
+one. `docs/adr/README.md` holds the index.
+
+`docs/adr/` is the single exception to the rule that nothing new lives at the root of `docs/`. The
+exception is deliberate: reviewers expect ADRs in a predictable place.
+
+## 10. Modifying existing behaviour
+
+1. Read `docs/PROJECT_CONTEXT.md`, the relevant ADR and the domain contract before changing code.
+2. If the change contradicts an ADR, write a new ADR first; do not silently diverge.
+3. Update tests in the same commit as the behaviour.
+4. Update `docs/domains/portfolio/rebalancing.md` when a formula, invariant or edge case changes.
+5. Update `CHANGELOG.md` when the change is published or ready to publish.
+6. Never change a public API without stating the break in the commit message.
+
+## 11. LOG.md
+
+`LOG.md` preserves the meaningful history of the conversations that produced this repository. It is a
+requirement of the assignment, not an optional nicety.
+
+- Chronological order, one entry per meaningful exchange.
+- Each entry identifies `User` or `Assistant`, keeps the original intent, and refines the wording
+  instead of pasting raw messages.
+- Preserve questions and their answers. Never fabricate a user answer.
+- Never turn an unanswered question into an assumed decision.
+- Separate confirmed decisions from suggestions and open items.
+- No tool traces, telemetry, private reasoning, credentials or secrets.
+- Update it at the end of each session, before the handoff is closed.
+- The full transcript, when included, lives in `docs/logs/` and is generated with
+  `opencode session export <id> --sanitize`, converted by `scripts/export-log.mjs`, and reviewed by a
+  human before commit.
+- An agent cannot observe future messages: `LOG.md` declares the last session it covers and never
+  claims to be complete beyond it.
+
+## 12. Approved decisions
+
+Decisions approved by the user are recorded in `docs/plans/`, `docs/adr/` or the slug handoff, with
+their date and source. Do not reopen a closed decision without new evidence and an explicit request.
+When two or more reasonable paths exist, ask with the environment's question tool, one question per
+decision, recommended option first, and wait for the answer before writing.
+
+## 13. Workflow
+
+1. **Plan:** read `docs/PROJECT_CONTEXT.md`, `docs/ROADMAP.md` and the slug's `PLAN.md`.
+2. **Implement:** one verifiable unit at a time. If the plan contradicts the repository, stop and
+   report.
+3. **Verify:** run the gate, review the diff read-only, and record the real result.
+4. **Handoff:** rewrite `HANDOFF.md` with state, real verification, one next action split into
+   `[manual: user]` and `[agent]`, and a continuation prompt.
+5. **Close:** move the slug to `docs/archive/`, absorb remaining debt, update `CHANGELOG.md` and
    `docs/README.md`.
 
-Una sesión trabaja sobre un solo slug activo. Si la tarea toca otro slug o repositorio, declarar el
-slug primario y registrar el resto como dependencia o bloqueo; no mantener dos handoffs en paralelo.
+One session works on one primary slug. A different slug or repository is a declared dependency, not a
+second handoff.
 
-### Estados de un slug
+## 14. Git
 
-| Estado | Significado |
+- `main` is the permanent branch and the only published one.
+- Work happens on `docs/<slug>`, `feat/<slug>`, `fix/<slug>` or `chore/<slug>`, ASCII.
+- Every unit of work lives in its own worktree created with the OpenCode tool; the primary tree only
+  integrates and verifies. One branch per worktree; move the session inside before editing.
+- **Bootstrap exception:** a repository that does not exist yet cannot have a worktree. The foundation
+  commit (template adaptation, docs skeleton) is made on `main` in the primary tree, once, and the
+  exception is recorded in `HANDOFF.md`. Everything after it uses a worktree.
+- One writer per worktree. Parallel subagents are read-only.
+- Commits: `type(scope): description`, atomic, in Spanish to match the rest of the ecosystem.
+- Local identity: `MatiAlevMe` with the GitHub noreply. Never change the global Git config.
+- Do not rewrite history, force-push or change commit identity without a verified backup and explicit
+  authorization.
+
+## 15. Privacy and data
+
+- This repository is public. Everything committed is readable and retained in history.
+- Examples, fixtures and demo data are synthetic. No real holdings, balances, accounts or people.
+- No credentials, tokens, keys, `.env` files or personal paths.
+- The conversation log is curated: private context from other repositories is removed before commit.
+- Run the secret scan before publishing:
+
+```bash
+& 'E:\programs\gitleaks\gitleaks.exe' dir . --redact --no-banner
+& 'E:\programs\gitleaks\gitleaks.exe' git . --log-opts=--all --redact --no-banner
+```
+
+## 16. Approval gates
+
+Require explicit authorization at the moment of execution:
+
+- Publishing to the remote or creating repositories.
+- Changing repository visibility.
+- Touching other repositories.
+- Adding dependencies, changing the runtime or global environment configuration.
+- Destructive data operations.
+- Rewriting history or force-pushing.
+
+## 17. Minimal index
+
+| Document | For |
 |---|---|
-| `active` | Hay una acción ejecutable ahora. |
-| `pending` | Comprometido, pausado por prioridad o capacidad. |
-| `blocked` | No avanza hasta una condición externa explícita. |
-| `completed` | Cumplió sus criterios; se archiva. |
-| `cancelled` | Se descartó; se archiva con motivo. |
-| `superseded` | Otro slug lo reemplazó; se archiva con referencia. |
+| [`README.md`](README.md) | Human entry point and commands |
+| [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md) | Architecture and stable decisions |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Phases |
+| [`docs/domains/portfolio/rebalancing.md`](docs/domains/portfolio/rebalancing.md) | Algorithm contract |
+| [`docs/adr/`](docs/adr/) | Decisions and alternatives |
+| [`docs/README.md`](docs/README.md) | Documentation map |
+| `docs/work/<slug>/HANDOFF.md` | Real state and next action |
+| [`LOG.md`](LOG.md) | Conversation history |
+| [`CHANGELOG.md`](CHANGELOG.md) | What changed |
 
-Un `pending` registra el motivo de la pausa y una condición de revisión. Un `blocked` añade responsable
-y evento de desbloqueo. Los estados no crean carpetas nuevas.
-Si el trabajo se alarga, se repiten pasos o el contexto se degrada, cerrar el handoff y abrir una
-sesión nueva. Al cortar, pegar el prompt de continuación en el mensaje final.
-
-### Investigación, documentación y revisión externa
-
-- Los asistentes externos pueden ayudar a refinar requisitos, investigar alternativas y revisar cambios
-  significativos. El agente de codificación adoptado por el proyecto sigue siendo responsable del
-  trabajo en el repositorio y de su verificación.
-- Los requisitos y decisiones aprobados se registran en la documentación versionada; el chat no es
-  estado.
-- Antes de añadir dependencias o reimplementar componentes, investigar soluciones existentes cuando el
-  proyecto tenga frameworks, motores o componentes reutilizables relevantes. No exigir esta
-  investigación para cambios triviales.
-- Para comportamiento específico de versiones, revisar manifests y lockfiles y consultar documentación
-  de la versión instalada; usar Context7 cuando esté disponible y, si no, la documentación oficial. No
-  asumir compatibilidad entre versiones.
-- Las skills globales se usan opcionalmente cuando aportan un procedimiento reutilizable; no se copian
-  ni instalan por defecto. Las skills específicas del proyecto se versionan con él.
-- Los cambios significativos o de alto riesgo reciben una revisión independiente de solo lectura cuando
-  esté justificada. Esta revisión no sustituye pruebas, CI ni el estado verificado del repositorio.
-
-### Decisiones y preguntas al usuario
-
-Cuando una decisión tenga dos o más caminos razonables (alcance, arquitectura, prioridad, datos),
-usar la herramienta de preguntas del entorno —`question` en OpenCode— antes de elegir:
-
-- una pregunta por decisión, con opciones cortas y una `description` que explique qué implica cada
-  una;
-- la opción recomendada primero, con «(Recommended)» al final de la etiqueta;
-- si la decisión bloquea una escritura, un borrado o una publicación, abrir la pregunta en la misma
-  sesión y esperar la respuesta antes de actuar; el handoff registra el resultado, no una pregunta
-  abierta, y si no hay respuesta se deja como pendiente explícito.
-
-No usarla para confirmaciones triviales ni para datos que ya están en el repositorio o en el
-handoff.
-
-## 5. Git
-
-- `main` es la rama permanente y la única que se publica.
-- El trabajo va en una rama local; `main` solo recibe integraciones verificadas.
-- Ramas de trabajo: `docs/<slug>`, `feat/<slug>`, `fix/<slug>` o `chore/<slug>`, en ASCII.
-- Al cerrar, integrar la rama en `main` local y ejecutar la verificación final en la misma sesión.
-  No acumular ramas validadas sin integrar; integrar en local no equivale a publicar.
-- Cada unidad de trabajo vive en su worktree, creado con la herramienta de OpenCode; `main` en el árbol
-  principal solo integra y verifica. Una rama por worktree; mover la sesión dentro antes de editar.
-- Un solo escritor por worktree: los subagentes en paralelo solo leen. Al integrar, retirar el worktree,
-  borrar la rama y podar.
-- Commits: `tipo(scope): descripción` en español, atómicos.
-- Identidad local: configurar `user.name` y `user.email` en el repositorio; no cambiar la global.
-  Usar `<GITHUB_NOREPLY>` en públicos y privados; no usar correo personal en commits. Verificar con
-  `git config --local --get user.email`.
-- Push: solo con aprobación explícita.
-- Historial: no reescribir, hacer force-push ni cambiar la identidad sin backup verificado y
-  autorización explícita.
-
-## 6. Privacidad y datos
-
-- Los secretos viven fuera de Git.
-- `<SENSITIVE_DATA>` no se commitea, no se pega en issues ni se publica.
-- Un repositorio privado no es control de acceso: si se publica, es legible.
-- Git conserva historial aunque un archivo se elimine del árbol actual.
-- No commitear `.mailmap` con emails personales en repos públicos.
-- Antes de cambiar un repositorio de privado a público, revisar autores, committers y blobs del
-  historial.
-- `LICENSE` puede llevar el titular; no se agrega email.
-- Si una alerta o riesgo no se puede cerrar, se documenta con responsable, fecha de revisión y
-  límite operativo; no se extiende por omisión.
-
-## 7. Puertas de aprobación
-
-Requieren autorización explícita:
-
-- Publicar en el remoto o crear repositorios.
-- Cambiar la visibilidad de un repositorio.
-- Tocar repositorios externos.
-- Cambiar dependencias, runtime o configuración global del entorno.
-- Ejecutar migraciones u operaciones destructivas sobre datos.
-- Borrar datos o archivos del usuario.
-- Reescribir historial o hacer force-push.
-
-## 8. Índice mínimo
-
-| Documento | Para qué |
-|---|---|
-| `docs/PROJECT_CONTEXT.md` | contexto y decisiones estables |
-| `docs/ROADMAP.md` | fases y criterios |
-| `docs/work/<slug>/HANDOFF.md` | estado real y siguiente acción |
-| `docs/README.md` | mapa de la documentación |
-| `CHANGELOG.md` | qué se hizo |
-| `BACKLOG.md` | deuda y riesgos aceptados (opcional) |
-
-Este archivo no registra estado. No agregar fechas de progreso, hashes ni pendientes.
+This file records no state. Do not add progress dates, hashes or pending items.

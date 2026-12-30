@@ -1,10 +1,12 @@
-# guides/ — procedimientos
+# guides/ — procedures
 
-Módulo opcional para procedimientos de desarrollo, operación, despliegue o uso.
+Living procedures for development, operation or usage.
 
-- Un archivo por procedimiento, con nombre ASCII.
-- Se actualiza cuando cambia el procedimiento.
-- No guarda estado ni bitácora.
-- Si no se usa, borrar esta carpeta y quitar las referencias de `docs/README.md` y `AGENTS.md`.
+- One file per procedure, ASCII name.
+- Updated when the procedure changes.
+- No state and no logbook.
 
-Ejemplos: `desarrollo-local.md`, `despliegue.md`, `operacion.md`.
+| Guide | For |
+|---|---|
+| [`development.md`](development.md) | Install, commands, gates and branch flow |
+| [`logging.md`](logging.md) | Exporting and curating a conversation into `LOG.md` |

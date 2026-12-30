@@ -1,49 +1,63 @@
-# ROADMAP — <PROJECT_NAME>
+# ROADMAP — portfolio-management
 
-> Fases del proyecto y el orden en que tienen sentido. Lo que aparece como futuro no es un requisito
-> comprometido. Este documento no marca progreso: el estado vive en el handoff y lo hecho en el
-> `CHANGELOG.md`.
+> Project phases and the order in which they make sense. Future phases are not committed
+> requirements. This document does not track progress: state lives in the active slug's handoff and
+> completed work lives in `CHANGELOG.md`.
 
-## Fase 0 — Fundaciones
+## Phase 0 — Foundations
 
-- Documentación base: `AGENTS.md`, `README.md`, `docs/README.md`, `PROJECT_CONTEXT.md`, `ROADMAP.md`.
-- Plantillas de PLAN, HANDOFF, SESSION-START y REQ.
-- Un slug activo de ejemplo.
-- Identidad local y reglas de Git.
+- Repository created from `work-slug-template` and adapted.
+- `AGENTS.md`, `README.md`, `docs/` map, context, roadmap and templates in English.
+- Tooling: TypeScript, Vitest, oxlint, Prettier, build and demo scripts.
+- Local identity, branch and worktree rules, including the documented bootstrap exception.
+- Canonical work slug with `PLAN.md` and `HANDOFF.md`.
 
-**Criterio de cierre:** una sesión nueva entiende reglas, mapa, contexto y límites sin reconstruir
-contexto.
+**Exit criteria:** a new session can understand the rules, the map, the context and the limits without
+rebuilding context, and the toolchain installs and typechecks.
 
-## Fase 1 — Primer producto
+## Phase 1 — Domain and rebalancing
 
-- Definir el alcance mínimo.
-- Implementar la primera unidad de valor.
-- Verificar con pruebas o revisión manual.
-- Documentar límites y decisiones.
+- `Money`, `Stock`, `Position`, `Allocation`, `Portfolio` and typed errors.
+- `rebalance()` with target values, deltas, whole-share quantities and residual cash.
+- Unit and integration tests covering the algorithm and the edge cases.
+- CLI demo that prints the 40/60 example.
 
-**Criterio de cierre:** el producto hace una cosa útil de punta a punta y está documentado.
+**Exit criteria:** the fast gate is green and every acceptance criterion in
+`docs/plans/2026-12-29-portfolio-mvp.md` is satisfied.
 
-## Fase 2 — Calidad y operación
+## Phase 2 — Documentation and delivery
 
-- Pruebas automatizadas.
-- Manejo de errores y observabilidad.
-- Guías de operación y despliegue, si aplican.
-- Revisión de seguridad y datos sensibles.
+- Specification with the verbatim assignment.
+- ADRs, domain contract, development and logging guides.
+- `LOG.md` and the curated conversation transcript.
+- CI workflow with the fast gate.
+- Final read-only review of the diff and the public surface.
 
-**Criterio de cierre:** el proyecto se puede mantener y operar sin conocimiento tribal.
+**Exit criteria:** the repository is publishable, the full gate is green, CI runs on the branch, and
+no private context or personal data reached a commit.
 
-## Fase 3 — Futuro no comprometido
+## Phase 3 — Web UI
 
-- Mejoras de rendimiento.
-- Nuevas integraciones.
-- Automatizaciones.
-- Cualquier idea que aún no tenga decisión.
+- React, Vite and Tailwind page over the same domain library.
+- Position table, price editing and a rebalance panel.
+- Playwright Chromium smoke test for the critical flow.
+- Deployment only with explicit authorization, as a separate gate.
 
-**Criterio de cierre:** cada idea tiene dueño, alcance y criterio antes de comprometerse.
+**Exit criteria:** the UI reproduces the CLI numbers and the smoke test runs in the full gate.
 
-## Fuera de alcance por ahora
+## Phase 4 — Future, not committed
 
-- Cambiar el stack sin una decisión explícita.
-- Agregar CI o automatizaciones de publicación sin autorización.
-- Publicar datos sensibles.
-- Reescribir historial sin backup y confirmación.
+- Optional cash as an allocation bucket.
+- Fractional shares behind an explicit option.
+- Minimum trade thresholds configured per portfolio.
+- Additional allocation strategies (equal weight, risk parity).
+
+Each idea needs an owner, a scope and a decision before it is committed.
+
+## Out of scope for now
+
+- Broker integration, real orders, live market data.
+- Persistence, accounts, backend or multi-currency.
+- Change the stack without an explicit decision.
+- Publishing data that is not synthetic.
+- Rewriting history without a backup and confirmation.

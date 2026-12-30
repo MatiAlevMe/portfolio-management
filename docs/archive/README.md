@@ -1,8 +1,8 @@
-# archive/ — trabajo congelado
+# archive/ — frozen work
 
-- Nada se borra: se mueve con `git mv`.
-- El contenido se congela; no se actualizan enlaces internos.
-- Se organiza por origen o por slug.
-- Si algo se reutiliza, se trae de vuelta, se actualiza y se enlaza desde el trabajo activo.
+- Nothing is deleted: it is moved with `git mv`.
+- Content is frozen; internal links are not updated.
+- Organized by origin or by slug.
+- If something is reused, bring it back, update it and link it from active work.
 
-Este directorio no se lee por defecto. Es histórico.
+This directory is not read by default. It is history.
