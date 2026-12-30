@@ -1,0 +1,34 @@
+{
+  "name": "portfolio-management",
+  "version": "0.1.0",
+  "description": "Portfolio management module: target allocations and rebalancing recommendations",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src tests scripts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo": "tsx src/cli/demo.ts"
+  },
+  "keywords": [
+    "portfolio",
+    "rebalancing",
+    "typescript"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "oxlint": "^1.100.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
