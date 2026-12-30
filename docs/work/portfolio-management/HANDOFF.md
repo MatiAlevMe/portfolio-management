@@ -49,23 +49,24 @@ outside the dev toolchain.
 
 ## Real verification
 
-| Verification                  | Result                                             |
-| ----------------------------- | -------------------------------------------------- |
-| `npm run lint`                | Passed, no findings                                |
-| `npm run typecheck`           | Passed, `tsc --noEmit` clean                       |
-| `npm run format:check`        | Passed                                             |
-| `npm test`                    | 7 files, 51 tests passed                           |
-| `npm run build`               | Passed, `dist/` generated                          |
-| `npm run demo`                | Printed the 40/60 recommendation, residual `$0.00` |
-| Relative links in Markdown    | Checked with a script, no broken links             |
-| `PLAN.md` / `HANDOFF.md` size | 154 / 100 lines, inside the limits                 |
+| Verification                      | Result                                             |
+| --------------------------------- | -------------------------------------------------- |
+| `npm run lint`                    | Passed, no findings                                |
+| `npm run typecheck`               | Passed, `tsc --noEmit` clean                       |
+| `npm run format:check`            | Passed                                             |
+| `npm test`                        | 7 files, 51 tests passed                           |
+| `npm run build`                   | Passed, `dist/` generated                          |
+| `npm run demo`                    | Printed the 40/60 recommendation, residual `$0.00` |
+| Relative links in Markdown        | Checked with a script, no broken links             |
+| `PLAN.md` / `HANDOFF.md` size     | 154 / 100 lines, inside the limits                 |
+| `gitleaks dir` and `gitleaks git` | No leaks in the working tree or in the history     |
 
 **Not verified:** the CI workflow has never run on GitHub; it is unverified until the first push.
 
 ## Known issues and blockers
 
 1. Publication requires explicit authorization.
-2. The worktree must be removed and the branch deleted after publishing.
+2. The worktree and the branch are already removed; only publication remains.
 
 ## Next action
 

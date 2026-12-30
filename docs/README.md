@@ -14,6 +14,7 @@ written.
 | `guides/`            | Development, logging and operation procedures                  | when running a procedure | when the procedure changes            |
 | `domains/`           | Technical map of the portfolio domain and its algorithm        | when changing the domain | in the same commit as the change      |
 | `adr/`               | Architecture decision records and their index                  | before changing a design | when a decision is made               |
+| `logs/`              | Sanitized transcripts of the conversations                     | when auditing the log    | when a session is exported            |
 
 ## Nature of the documents
 
