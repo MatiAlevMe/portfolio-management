@@ -2,8 +2,8 @@
 
 > Maximum ~300 lines. If it does not fit, the work is two slugs.
 
-**Slug:** `portfolio-management` · **Updated:** 2026-12-29
-**Target repo:** `MatiAlevMe/portfolio-management` · **Branch/base:** `main`
+**Slug:** `portfolio-management` · **Updated:** 2026-12-30
+**Target repo:** `MatiAlevMe/portfolio-management` · **Branch/base:** `feat/web-ui` → `main`
 
 ## Goal
 
@@ -20,6 +20,8 @@ enough for a reviewer to follow it.
 - Whole-share trades with an explicit residual.
 - Vitest suite over the algorithm, the validations and the edge cases.
 - CLI demo that prints the 40/60 example.
+- Web UI (React, Vite, Tailwind) over the same library, as the post-submission extension.
+- Chromium smoke test for the critical flow through the UI.
 - README, `AGENTS.md`, specification with the verbatim assignment, ADRs, domain contract, guides.
 - `LOG.md` plus a curated conversation transcript.
 - CI workflow running the fast gate.
@@ -29,7 +31,8 @@ enough for a reviewer to follow it.
 - Broker integration, real orders, live market data.
 - Cash balances, fractional shares, fees, taxes, multi-currency.
 - Persistence, backend, accounts.
-- Web UI and browser tests (deferred to the extension phase, after submission).
+- Deployment, hosting and analytics of the web UI; it stays local until a separate authorization.
+- Charts, routing, server-side rendering and any state library.
 
 ## Context to read
 
@@ -51,24 +54,27 @@ enough for a reviewer to follow it.
 
 ## Closed decisions
 
-| #   | Decision               | Result                                                   |
-| --- | ---------------------- | -------------------------------------------------------- |
-| D1  | Purpose and visibility | Public repository, portfolio piece                       |
-| D2  | Stack                  | TypeScript, Node 22, Vitest                              |
-| D3  | Slug ownership         | Repository-owned; the hub does not index it              |
-| D4  | Hub footprint          | One entry in the hub's job-search slug, when applying    |
-| D5  | Bootstrap              | Foundation commit on `main`, then a worktree             |
-| D6  | Quantities             | Whole shares, residual reported                          |
-| D7  | Cash                   | No cash; allocations sum to 100%                         |
-| D8  | Conversations          | `LOG.md` plus curated transcripts in `docs/logs/`        |
-| D9  | Language               | English for all repository documentation                 |
-| D10 | Money                  | Integer cents, single currency                           |
-| D11 | Allocations            | Strict; a holding without a target is sold to 0%         |
-| D12 | Delivery               | MVP first, UI after submission                           |
-| D13 | CI/CD                  | Basic CI; no deployment                                  |
-| D14 | Gates                  | Fast per unit, full before `main`; no coverage threshold |
-| D15 | Phases                 | One slug with phases                                     |
-| D16 | Deadline               | None; publish when the gate is green                     |
+| #   | Decision               | Result                                                    |
+| --- | ---------------------- | --------------------------------------------------------- |
+| D1  | Purpose and visibility | Public repository, portfolio piece                        |
+| D2  | Stack                  | TypeScript, Node 22, Vitest                               |
+| D3  | Slug ownership         | Repository-owned; the hub does not index it               |
+| D4  | Hub footprint          | One entry in the hub's job-search slug, when applying     |
+| D5  | Bootstrap              | Foundation commit on `main`, then a worktree              |
+| D6  | Quantities             | Whole shares, residual reported                           |
+| D7  | Cash                   | No cash; allocations sum to 100%                          |
+| D8  | Conversations          | `LOG.md` plus curated transcripts in `docs/logs/`         |
+| D9  | Language               | English for all repository documentation                  |
+| D10 | Money                  | Integer cents, single currency                            |
+| D11 | Allocations            | Strict; a holding without a target is sold to 0%          |
+| D12 | Delivery               | MVP first, UI after submission                            |
+| D13 | CI/CD                  | Basic CI; no deployment                                   |
+| D14 | Gates                  | Fast per unit, full before `main`; no coverage threshold  |
+| D15 | Phases                 | One slug with phases                                      |
+| D16 | Deadline               | None; publish when the gate is green                      |
+| D17 | UI consumption         | Source alias `@portfolio/domain` → `src/index.ts`         |
+| D18 | UI delivery            | Local only; deployment is a separate, authorized gate     |
+| D19 | Browser smoke          | Chromium only, one critical flow, in the full gate and CI |
 
 ## Open decisions
 
@@ -134,20 +140,85 @@ Progress and the next action live in `HANDOFF.md`.
 
 ### T8 · Web UI (extension, after submission)
 
-- **What:** React, Vite and Tailwind page over the same library.
-- **How:** position table, editable prices, rebalance panel.
-- **Acceptance:** the UI reproduces the CLI numbers.
-- **Verification:** Playwright Chromium smoke in the full gate; deployment is a separate gate.
+Opened after the application was submitted, in its own worktree on `feat/web-ui`. The interface consumes
+the domain through the alias decided in ADR-0007 and never reimplements the algorithm.
+
+#### T8.1 · Resolution spike
+
+- **What:** confirm that Vite resolves the library's NodeNext specifiers (`./money.js`) to their `.ts`
+  sources through the `@portfolio/domain` alias.
+- **How:** minimal alias plus a component that imports `Portfolio` and prints a total.
+- **Acceptance:** dev server and build both resolve the import with no shim or copied file.
+- **Verification:** paste the dev-server and build output in the handoff. If it fails, stop and propose
+  the `dist/` fallback, which needs a new ADR superseding ADR-0007.
+
+#### T8.2 · Scaffold and toolchain
+
+- **What:** `web/` application with React, Vite and Tailwind, and the scripts and TypeScript
+  configuration it needs.
+- **How:** `web/index.html`, `web/vite.config.ts` (React plugin, Tailwind plugin, alias, `root`),
+  `web/tsconfig.json` with DOM libs, `jsx: react-jsx`, `moduleResolution: bundler` and the alias path,
+  `web/src/styles.css` with `@import 'tailwindcss'`. Scripts: `web:dev`, `web:build`, `web:preview`,
+  `web:typecheck`, `test:e2e`.
+- **Dependencies and why:**
+  - `react`, `react-dom`: the UI runtime, bundled into the static build only.
+  - `vite`, `@vitejs/plugin-react`: dev server, HMR and production build.
+  - `tailwindcss`, `@tailwindcss/vite`: styling without a second build step.
+  - `@playwright/test`: the browser smoke, Chromium only.
+  - `@types/react`, `@types/react-dom`: types for strict mode.
+- **Acceptance:** `npm ci` installs everything; `npm run web:build` emits `web/dist`; the root typecheck
+  covers both configurations.
+- **Verification:** the build output and the emitted size in the handoff.
+
+#### T8.3 · Input adapter
+
+- **What:** the only layer that converts text into domain types: dollars to `Money`, percent to integer
+  basis points, shares to integers.
+- **How:** pure functions under `web/src/lib/`, string arithmetic for percentages so no float reaches the
+  domain, domain errors surfaced as messages instead of crashes.
+- **Acceptance:** `40.5%` becomes `4050` basis points; `1,000.00` dollars becomes `100000` cents; invalid
+  input produces a message, never `NaN`.
+- **Verification:** Vitest tests in `tests/web/`, including the rejection cases.
+
+#### T8.4 · Components
+
+- **What:** positions table with editable prices, allocation editor and a rebalance panel.
+- **How:** plain React state in one container, no state library, no routing; the synthetic 40/60 example
+  preloaded so the page shows the CLI numbers on first paint; semantic table, labelled inputs and text
+  status, never colour alone.
+- **Acceptance:** editing a price or a weight updates the recommendation; the table shows symbol, held,
+  price, value, current, target, delta and action.
+- **Verification:** the smoke asserts the numbers; a manual pass checks keyboard focus and labels.
+
+#### T8.5 · Browser smoke
+
+- **What:** one Playwright test over the critical flow, Chromium only.
+- **How:** `playwright.config.ts` at the root with `webServer` running the production build and preview on
+  a fixed port, `baseURL`, one spec in `web/e2e/`. The assertion is the example: `BUY 4` AAPL, `SELL 2`
+  META, residual `$0.00`.
+- **Acceptance:** the smoke passes locally from a clean `npm ci` plus browser install, and in CI.
+- **Verification:** local run output; a new CI job that installs Chromium and runs the smoke.
+
+#### T8.6 · Documentation and gates
+
+- **What:** keep the repository's documents true after the stack change.
+- **How:** PROJECT_CONTEXT (stack, boundaries, layout), AGENTS (commands, gates, dependency rule),
+  README (how to run the UI and what it shows), development guide, ADR index, CHANGELOG on close.
+- **Acceptance:** every command named in the docs exists; no document claims the UI is deployed.
+- **Verification:** run each documented command; link check; line limits.
 
 ## Risks
 
-| Risk                                                 | Impact                                  | Mitigation                                      |
-| ---------------------------------------------------- | --------------------------------------- | ----------------------------------------------- |
-| Documentation effort exceeds the exercise budget     | Delivery drift                          | Close the MVP at T7; the UI waits               |
-| `Position` instead of a stock carrying shares        | Read as a deviation from the assignment | ADR-0003 plus a note in the README              |
-| Publishing private context from the planning session | Public exposure                         | Curated transcript, manual review before commit |
-| Rounding with whole shares                           | Cent-level drift                        | Explicit residual and dedicated tests           |
-| Public repository with non-synthetic data            | Privacy                                 | Synthetic fixtures only; secret scan            |
+| Risk                                                 | Impact                                  | Mitigation                                           |
+| ---------------------------------------------------- | --------------------------------------- | ---------------------------------------------------- |
+| Documentation effort exceeds the exercise budget     | Delivery drift                          | MVP closed at T7; the UI is a separate unit          |
+| `Position` instead of a stock carrying shares        | Read as a deviation from the assignment | ADR-0003 plus a note in the README                   |
+| Publishing private context from the planning session | Public exposure                         | Curated transcript, manual review before commit      |
+| Rounding with whole shares                           | Cent-level drift                        | Explicit residual and dedicated tests                |
+| Public repository with non-synthetic data            | Privacy                                 | Synthetic fixtures only; secret scan                 |
+| Vite cannot resolve the library's `.js` specifiers   | The alias decision fails                | Spike T8.1 first; `dist/` fallback behind a new ADR  |
+| Browser download and smoke on every push             | Slower pipeline                         | Separate CI job, Chromium only, no local browsers    |
+| UI duplicates algorithm logic                        | Numbers diverge from the CLI            | The adapter only parses; `rebalance()` stays the one |
 
 ## Record
 

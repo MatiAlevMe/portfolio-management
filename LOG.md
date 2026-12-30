@@ -3,11 +3,12 @@
 Chronological record of the conversations that produced this repository. The evaluator explicitly asked
 for the conversations to be shared, so this file is part of the deliverable.
 
-**Coverage:** one session, 2026-12-29 (planning) and 2026-12-29/30 UTC (implementation). Messages after
-the export are not recorded here; the next session appends its own entry.
+**Coverage:** two sessions: 2026-12-29 (planning and implementation) and 2026-12-30 (M4 planning).
+The second session has no exported transcript yet. Messages after this entry are not recorded here; the
+next session appends its own entry.
 
 **How to read it:** each entry refines a real exchange instead of pasting it. Confirmed decisions are
-separated from suggestions and open questions. The faithful transcript is
+separated from suggestions and open questions. The faithful transcript of the first session is
 [`docs/logs/2026-12-29-session-01.md`](docs/logs/2026-12-29-session-01.md); the mechanism is described in
 [`docs/guides/logging.md`](docs/guides/logging.md).
 
@@ -121,3 +122,53 @@ would break the funding invariant.
 The repository was published to `origin/main` with the authorization of the user, and the first CI run
 on `main` succeeded (`52667173527`, 21 s). The remaining work is the application itself, followed by the
 web UI as a separate unit.
+
+---
+
+## Session 2 — 2026-12-30 · M4 planning
+
+**Context:** the user returned in build mode to continue after the application, with the web UI as the
+next unit.
+
+### User intervention
+
+The user asked to read the rules, the map, the context, the roadmap, the slug plan and the handoff, and
+to verify `git status`, the recent log and that `main` equals `origin/main`. The user set a manual
+condition: the agent had to confirm whether the application had been sent and the take-home recorded in
+the private job-search hub, and stop if it had not. If it had, the user asked to plan M4 — React, Vite,
+Tailwind and a Playwright smoke — as a new unit with its own worktree and a `feat/` branch, without
+publishing or deploying. The user also asked not to rewrite the existing ADRs and not to touch the hub
+beyond what was already decided.
+
+### Assistant response
+
+- Verified the repository state before touching anything: clean tree, `main` equal to `origin/main` at
+  `4b69946`, no branch other than `main`.
+- Did not assume the submission. Asked through the question tool; the user answered that the application
+  was sent and the take-home recorded. The date and link of the record were not provided.
+- Read ADR-0005 and the approved specification, and identified the conflict to resolve: the MVP
+  deliberately shipped without a UI, so M4 needs its own decision instead of an edited record.
+- Asked how the UI should consume the domain. Options: source alias, compiled `dist/`, or npm
+  workspaces. The user chose the source alias.
+- Created the `feat/web-ui` worktree with the OpenCode tool, moved the session inside and wrote the plan.
+
+### Confirmed decisions
+
+D17 — the UI consumes `@portfolio/domain` resolved to `src/index.ts`, in the same npm package.
+D18 — the UI stays local; deployment is a separate gate with explicit authorization.
+D19 — the browser smoke is Chromium only, one critical flow, part of the full gate and CI.
+
+Recorded in [`docs/work/portfolio-management/PLAN.md`](docs/work/portfolio-management/PLAN.md) and in
+[ADR-0007](docs/adr/0007-web-ui-over-the-domain-library.md).
+
+### Open questions
+
+- Whether Vite resolves the library's NodeNext `.js` specifiers to `.ts`. If it does not, the fallback is
+  the compiled `dist/`, which needs a new ADR superseding ADR-0007.
+- Which host, if any, receives the UI; today nothing is deployed.
+
+### Outcome
+
+M4 is planned, not implemented: no dependency was installed, no browser was downloaded and no `web/`
+file exists. The work sits on `feat/web-ui` in its own worktree and was not pushed. The next step needs
+the user's authorization to add the UI dependencies.
