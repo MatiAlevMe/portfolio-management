@@ -58,7 +58,7 @@ outside the dev toolchain.
 | `npm run build`               | Passed, `dist/` generated                          |
 | `npm run demo`                | Printed the 40/60 recommendation, residual `$0.00` |
 | Relative links in Markdown    | Checked with a script, no broken links             |
-| `PLAN.md` / `HANDOFF.md` size | 154 / 100 lines, inside the limits                  |
+| `PLAN.md` / `HANDOFF.md` size | 154 / 100 lines, inside the limits                 |
 
 **Not verified:** the CI workflow has never run on GitHub; it is unverified until the first push.
 
