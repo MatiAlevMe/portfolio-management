@@ -18,12 +18,12 @@ target of 0% and is sold in full; a symbol absent from the holdings is bought fr
 
 ## Alternatives considered
 
-| Alternative | Why it was not chosen |
-|---|---|
-| Normalise weights that do not sum to 100% | Hides a data error and makes two different inputs produce the same output |
-| Accept a tolerance such as ±1% | Reasonable for a live system, but it turns a validation rule into a silent adjustment with no requirement behind it |
+| Alternative                                          | Why it was not chosen                                                                                                |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Normalise weights that do not sum to 100%            | Hides a data error and makes two different inputs produce the same output                                            |
+| Accept a tolerance such as ±1%                       | Reasonable for a live system, but it turns a validation rule into a silent adjustment with no requirement behind it  |
 | Reject holdings that the allocation does not mention | Forces the caller to clean data instead of explaining it; selling to 0% is the honest reading of "target allocation" |
-| Keep `Stock` objects inside the allocation | Couples the target to a price and a quantity it does not own |
+| Keep `Stock` objects inside the allocation           | Couples the target to a price and a quantity it does not own                                                         |
 
 ## Consequences
 

@@ -19,12 +19,12 @@ silently.
 
 ## Alternatives considered
 
-| Alternative | Why it was not chosen |
-|---|---|
-| Fractional shares | Easier to balance exactly, but introduces a precision policy, a new configuration surface and cases the assignment never asks for |
-| Round to nearest share | Can over-buy with money that sales do not provide, breaking the funding invariant |
-| Ceil on sales | Oversells the position, which is worse than leaving a remainder |
-| Whole shares by default plus an option | Flexible, but a second code path and a second set of tests for no requirement |
+| Alternative                            | Why it was not chosen                                                                                                             |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Fractional shares                      | Easier to balance exactly, but introduces a precision policy, a new configuration surface and cases the assignment never asks for |
+| Round to nearest share                 | Can over-buy with money that sales do not provide, breaking the funding invariant                                                 |
+| Ceil on sales                          | Oversells the position, which is worse than leaving a remainder                                                                   |
+| Whole shares by default plus an option | Flexible, but a second code path and a second set of tests for no requirement                                                     |
 
 ## Consequences
 

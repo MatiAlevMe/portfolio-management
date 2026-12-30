@@ -33,44 +33,44 @@ Important: If you use LLMs that’s ok, but you must share the conversations.
 
 Requirements derived from it, and where each one is satisfied:
 
-| # | Requirement | Implementation |
-|---|---|---|
-| 1 | Portfolio holds a collection of stocks | `Portfolio` + `Position` |
-| 2 | Each stock exposes `currentPrice()` receiving the last price | `Stock.currentPrice(price?)` |
-| 3 | Portfolio holds a target allocation | `Portfolio.allocate()` + `Allocation` |
-| 4 | Rebalance tells what to sell and what to buy | `rebalance()` in `src/rebalance.ts` |
-| 5 | Documentation of the thinking process | `docs/adr/`, `docs/domains/`, `LOG.md` |
-| 6 | Shared LLM conversations | `LOG.md` + `docs/logs/` |
+| #   | Requirement                                                  | Implementation                         |
+| --- | ------------------------------------------------------------ | -------------------------------------- |
+| 1   | Portfolio holds a collection of stocks                       | `Portfolio` + `Position`               |
+| 2   | Each stock exposes `currentPrice()` receiving the last price | `Stock.currentPrice(price?)`           |
+| 3   | Portfolio holds a target allocation                          | `Portfolio.allocate()` + `Allocation`  |
+| 4   | Rebalance tells what to sell and what to buy                 | `rebalance()` in `src/rebalance.ts`    |
+| 5   | Documentation of the thinking process                        | `docs/adr/`, `docs/domains/`, `LOG.md` |
+| 6   | Shared LLM conversations                                     | `LOG.md` + `docs/logs/`                |
 
 The assignment text writes `APPL`; the real ticker is `AAPL`. The verbatim quote keeps `APPL`; code,
 tests and examples use `AAPL`.
 
 ## 2. Non-negotiable rules
 
-| Rule | Detail |
-|---|---|
-| **Source of truth** | Versioned code and documents are the source; chat is not state. |
-| **No invented data** | Never fill in facts, metrics, dates, results or technologies without evidence. |
-| **Atomic commits** | One verifiable change per commit. |
-| **Push requires approval** | Publishing, creating repositories or changing visibility needs explicit authorization. |
-| **No secrets** | No `.env`, credentials, tokens or keys. |
-| **Files ≤ 1000 lines** | If a file grows past it, justify and split it by responsibility. |
-| **Real verification** | Separate what was executed from what was assumed. Never report a result that was not observed. |
-| **Preserve user work** | Investigate before deleting or overwriting files you did not create. |
-| **Documentation travels with the change** | The change and its docs go in the same commit when they belong together. |
-| **Public repository** | Everything committed is public forever. Use synthetic examples only. |
+| Rule                                      | Detail                                                                                         |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| **Source of truth**                       | Versioned code and documents are the source; chat is not state.                                |
+| **No invented data**                      | Never fill in facts, metrics, dates, results or technologies without evidence.                 |
+| **Atomic commits**                        | One verifiable change per commit.                                                              |
+| **Push requires approval**                | Publishing, creating repositories or changing visibility needs explicit authorization.         |
+| **No secrets**                            | No `.env`, credentials, tokens or keys.                                                        |
+| **Files ≤ 1000 lines**                    | If a file grows past it, justify and split it by responsibility.                               |
+| **Real verification**                     | Separate what was executed from what was assumed. Never report a result that was not observed. |
+| **Preserve user work**                    | Investigate before deleting or overwriting files you did not create.                           |
+| **Documentation travels with the change** | The change and its docs go in the same commit when they belong together.                       |
+| **Public repository**                     | Everything committed is public forever. Use synthetic examples only.                           |
 
 ## 3. Commands
 
-| Component | Command |
-|---|---|
-| Install | `npm ci` |
-| Typecheck | `npm run typecheck` |
-| Lint | `npm run lint` |
-| Format | `npm run format:check` |
-| Test | `npm test` |
-| Build | `npm run build` |
-| Demo | `npm run demo` |
+| Component | Command                |
+| --------- | ---------------------- |
+| Install   | `npm ci`               |
+| Typecheck | `npm run typecheck`    |
+| Lint      | `npm run lint`         |
+| Format    | `npm run format:check` |
+| Test      | `npm test`             |
+| Build     | `npm run build`        |
+| Demo      | `npm run demo`         |
 
 Gates:
 
@@ -127,18 +127,18 @@ Rules:
 
 ## 7. Documentation expectations
 
-| Document | Content | Nature |
-|---|---|---|
-| `README.md` | Overview, quickstart, layout | Evergreen |
-| `docs/PROJECT_CONTEXT.md` | Architecture and stable decisions | Evergreen |
-| `docs/ROADMAP.md` | Phases and exit criteria | Evergreen |
-| `docs/plans/` | Approved specifications, verbatim assignment | Stable |
-| `docs/domains/` | Domain map and algorithm contract | Living |
-| `docs/adr/` | Architectural decisions | Stable |
-| `docs/guides/` | Procedures (development, logging) | Living |
-| `docs/work/<slug>/` | Plan and handoff of the active work | State |
-| `LOG.md` | Chronological conversation record | Historical |
-| `CHANGELOG.md` | Published changes | Historical |
+| Document                  | Content                                      | Nature     |
+| ------------------------- | -------------------------------------------- | ---------- |
+| `README.md`               | Overview, quickstart, layout                 | Evergreen  |
+| `docs/PROJECT_CONTEXT.md` | Architecture and stable decisions            | Evergreen  |
+| `docs/ROADMAP.md`         | Phases and exit criteria                     | Evergreen  |
+| `docs/plans/`             | Approved specifications, verbatim assignment | Stable     |
+| `docs/domains/`           | Domain map and algorithm contract            | Living     |
+| `docs/adr/`               | Architectural decisions                      | Stable     |
+| `docs/guides/`            | Procedures (development, logging)            | Living     |
+| `docs/work/<slug>/`       | Plan and handoff of the active work          | State      |
+| `LOG.md`                  | Chronological conversation record            | Historical |
+| `CHANGELOG.md`            | Published changes                            | Historical |
 
 Evergreen documents never carry state. Concrete paths of `docs/work/<slug>/` and `docs/archive/` live
 only in `docs/README.md`.
@@ -199,8 +199,8 @@ requirement of the assignment, not an optional nicety.
 - No tool traces, telemetry, private reasoning, credentials or secrets.
 - Update it at the end of each session, before the handoff is closed.
 - The full transcript, when included, lives in `docs/logs/` and is generated with
-  `opencode session export <id> --sanitize`, converted by `scripts/export-log.mjs`, and reviewed by a
-  human before commit.
+  `opencode session export <id>` (no `--sanitize`: it redacts every message), converted by
+  `scripts/export-log.mjs`, and reviewed by a human before commit.
 - An agent cannot observe future messages: `LOG.md` declares the last session it covers and never
   claims to be complete beyond it.
 
@@ -266,16 +266,16 @@ Require explicit authorization at the moment of execution:
 
 ## 17. Minimal index
 
-| Document | For |
-|---|---|
-| [`README.md`](README.md) | Human entry point and commands |
-| [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md) | Architecture and stable decisions |
-| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Phases |
-| [`docs/domains/portfolio/rebalancing.md`](docs/domains/portfolio/rebalancing.md) | Algorithm contract |
-| [`docs/adr/`](docs/adr/) | Decisions and alternatives |
-| [`docs/README.md`](docs/README.md) | Documentation map |
-| `docs/work/<slug>/HANDOFF.md` | Real state and next action |
-| [`LOG.md`](LOG.md) | Conversation history |
-| [`CHANGELOG.md`](CHANGELOG.md) | What changed |
+| Document                                                                         | For                               |
+| -------------------------------------------------------------------------------- | --------------------------------- |
+| [`README.md`](README.md)                                                         | Human entry point and commands    |
+| [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md)                             | Architecture and stable decisions |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md)                                             | Phases                            |
+| [`docs/domains/portfolio/rebalancing.md`](docs/domains/portfolio/rebalancing.md) | Algorithm contract                |
+| [`docs/adr/`](docs/adr/)                                                         | Decisions and alternatives        |
+| [`docs/README.md`](docs/README.md)                                               | Documentation map                 |
+| `docs/work/<slug>/HANDOFF.md`                                                    | Real state and next action        |
+| [`LOG.md`](LOG.md)                                                               | Conversation history              |
+| [`CHANGELOG.md`](CHANGELOG.md)                                                   | What changed                      |
 
 This file records no state. Do not add progress dates, hashes or pending items.

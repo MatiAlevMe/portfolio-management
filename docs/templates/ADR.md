@@ -14,8 +14,8 @@ The choice, in one or two sentences, in the active voice.
 ## Alternatives considered
 
 | Alternative | Why it was not chosen |
-|---|---|
-| ... | ... |
+| ----------- | --------------------- |
+| ...         | ...                   |
 
 ## Consequences
 

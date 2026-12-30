@@ -19,11 +19,11 @@ exposes `addStock(stock, shares)` so the public API still reads like the assignm
 
 ## Alternatives considered
 
-| Alternative | Why it was not chosen |
-|---|---|
+| Alternative                                 | Why it was not chosen                                                                                                                                              |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `Stock` carrying shares and `marketValue()` | Literal reading of the assignment, but the allocation would reuse a type whose quantity has no meaning, and the same instrument could not appear in two portfolios |
-| `Map<symbol, shares>` inside `Portfolio` | Fewer classes, but the price and the quantity end up in different places and the domain has no vocabulary for a position |
-| Instrument plus a separate holdings ledger | Correct, but far more machinery than a one-hour exercise needs |
+| `Map<symbol, shares>` inside `Portfolio`    | Fewer classes, but the price and the quantity end up in different places and the domain has no vocabulary for a position                                           |
+| Instrument plus a separate holdings ledger  | Correct, but far more machinery than a one-hour exercise needs                                                                                                     |
 
 ## Consequences
 

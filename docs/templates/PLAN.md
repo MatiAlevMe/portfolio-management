@@ -32,8 +32,8 @@ Describe the expected result in one or two sentences.
 Facts the plan assumes. They are checked against the files, not against this text.
 
 | Fact | Evidence |
-|---|---|
-| ... | ... |
+| ---- | -------- |
+| ...  | ...      |
 
 ## Closed decisions
 
@@ -59,8 +59,8 @@ Progress and the next action live in `HANDOFF.md`.
 ## Risks
 
 | Risk | Impact | Mitigation |
-|---|---|---|
-| ... | ... | ... |
+| ---- | ------ | ---------- |
+| ...  | ...    | ...        |
 
 ## Record
 

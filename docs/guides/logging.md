@@ -3,20 +3,21 @@
 The assignment requires sharing the conversations that produced the solution. This repository keeps two
 artifacts, described in [ADR-0006](../adr/0006-conversation-log-as-reviewed-artifact.md):
 
-| Artifact | Purpose | Nature |
-|---|---|---|
-| `LOG.md` | Curated chronological record of the meaningful exchanges | Historical |
-| `docs/logs/<date>-session-<n>.md` | Sanitized transcript of a real session | Historical |
+| Artifact                          | Purpose                                                  | Nature     |
+| --------------------------------- | -------------------------------------------------------- | ---------- |
+| `LOG.md`                          | Curated chronological record of the meaningful exchanges | Historical |
+| `docs/logs/<date>-session-<n>.md` | Sanitized transcript of a real session                   | Historical |
 
 ## 1. Export the session
 
 ```bash
 opencode session list --format json
-opencode session export <session-id> --sanitize > docs/logs/<date>-session-<n>.raw.json
+opencode session export <session-id> > docs/logs/<date>-session-<n>.raw.json
 ```
 
-`--sanitize` redacts sensitive transcript and file data, but it does not know about private context
-from other repositories. The raw file is ignored by Git (`docs/logs/*.raw.json`) and never committed.
+Do **not** use `--sanitize`: on OpenCode v2.7.0 it replaces every message with a redaction marker, which
+leaves nothing to review. The raw export is ignored by Git (`docs/logs/*.raw.json`) and never committed;
+it contains tool output and machine paths.
 
 ## 2. Convert to Markdown
 

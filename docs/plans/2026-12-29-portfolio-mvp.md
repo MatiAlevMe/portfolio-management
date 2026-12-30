@@ -26,33 +26,33 @@ La tarea debería tomarte alrededor de 1 hora. El código además de resolver el
 
 ## 2. Functional requirements
 
-| ID | Requirement | Source |
-|---|---|---|
-| FR-1 | `Portfolio` holds a collection of stocks and their quantities | Assignment, item 2 |
-| FR-2 | Each `Stock` exposes `currentPrice()`, which receives and remembers the last price | Assignment, item 2 |
-| FR-3 | `Portfolio` holds a collection of target allocations (symbol → weight) | Assignment, item 2 |
-| FR-4 | `portfolio.rebalance()` returns which stocks to sell and which to buy | Assignment, item 3 |
-| FR-5 | The result reports the monetary delta, the share quantity and the resulting weights | Derived |
-| FR-6 | The module never executes an order or talks to a broker | Derived |
-| FR-7 | Holdings, prices and allocations are validated with typed errors | Derived |
-| FR-8 | `npm run demo` prints a reproducible 40/60 rebalance | Derived |
+| ID   | Requirement                                                                         | Source             |
+| ---- | ----------------------------------------------------------------------------------- | ------------------ |
+| FR-1 | `Portfolio` holds a collection of stocks and their quantities                       | Assignment, item 2 |
+| FR-2 | Each `Stock` exposes `currentPrice()`, which receives and remembers the last price  | Assignment, item 2 |
+| FR-3 | `Portfolio` holds a collection of target allocations (symbol → weight)              | Assignment, item 2 |
+| FR-4 | `portfolio.rebalance()` returns which stocks to sell and which to buy               | Assignment, item 3 |
+| FR-5 | The result reports the monetary delta, the share quantity and the resulting weights | Derived            |
+| FR-6 | The module never executes an order or talks to a broker                             | Derived            |
+| FR-7 | Holdings, prices and allocations are validated with typed errors                    | Derived            |
+| FR-8 | `npm run demo` prints a reproducible 40/60 rebalance                                | Derived            |
 
 ## 3. Business rules
 
-| Rule | Decision |
-|---|---|
-| Money | Integer cents of a single currency (USD) |
-| Weights | Integer basis points; 100% is `10000` |
-| Allocation sum | Must equal `10000` basis points |
-| Allocation members | Unique symbols, weight ≥ 0 |
-| Holding without target | Target 0%, sold in full |
-| Target without holding | Bought from zero |
-| Quantities | Whole shares only; fractional quantities are rejected |
-| Rounding | Target values floored; the residual is reported |
-| Funding | Purchases are funded by sales; residual ≥ 0 |
-| Empty portfolio | No trades; the result states the portfolio has no value |
-| Fees, taxes, cash | Out of scope |
-| Execution | Recommendations only |
+| Rule                   | Decision                                                |
+| ---------------------- | ------------------------------------------------------- |
+| Money                  | Integer cents of a single currency (USD)                |
+| Weights                | Integer basis points; 100% is `10000`                   |
+| Allocation sum         | Must equal `10000` basis points                         |
+| Allocation members     | Unique symbols, weight ≥ 0                              |
+| Holding without target | Target 0%, sold in full                                 |
+| Target without holding | Bought from zero                                        |
+| Quantities             | Whole shares only; fractional quantities are rejected   |
+| Rounding               | Target values floored; the residual is reported         |
+| Funding                | Purchases are funded by sales; residual ≥ 0             |
+| Empty portfolio        | No trades; the result states the portfolio has no value |
+| Fees, taxes, cash      | Out of scope                                            |
+| Execution              | Recommendations only                                    |
 
 ## 4. Acceptance criteria
 

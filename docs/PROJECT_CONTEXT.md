@@ -21,20 +21,20 @@ align the two.
 ```text
 Portfolio ──positions──> Position ──holds──> Stock ──price──> Money
     │
-    └──allocations──> Allocation (symbol, weightBps)
+    └──allocations──> Allocation (stock, weightBps)
     │
     └──rebalance()──> RebalanceResult ──trades──> Trade (BUY/SELL/HOLD)
 ```
 
 ## Domain
 
-| Module | Responsibility |
-|---|---|
-| `Stock` | A security and its last known price |
-| `Position` | A stock and the shares held |
-| `Allocation` | A target weight for a symbol |
-| `Portfolio` | Aggregate over positions and allocations |
-| `rebalance` | Pure computation of target values, deltas and trades |
+| Module       | Responsibility                                       |
+| ------------ | ---------------------------------------------------- |
+| `Stock`      | A security and its last known price                  |
+| `Position`   | A stock and the shares held                          |
+| `Allocation` | A target weight for a stock                          |
+| `Portfolio`  | Aggregate over positions and allocations             |
+| `rebalance`  | Pure computation of target values, deltas and trades |
 
 ## Current decisions
 
@@ -55,14 +55,14 @@ Portfolio ──positions──> Position ──holds──> Stock ──price�
 
 ## Where state lives
 
-| What | Where |
-|---|---|
+| What                                | Where                          |
+| ----------------------------------- | ------------------------------ |
 | State, verification and next action | the active slug's `HANDOFF.md` |
-| Findings and decisions of the slug | the active slug's `PLAN.md` |
-| What was done | `CHANGELOG.md` |
-| Phases and order of work | `ROADMAP.md` |
-| Conversations behind the code | `LOG.md` and `docs/logs/` |
-| Closed work | `docs/archive/` |
+| Findings and decisions of the slug  | the active slug's `PLAN.md`    |
+| What was done                       | `CHANGELOG.md`                 |
+| Phases and order of work            | `ROADMAP.md`                   |
+| Conversations behind the code       | `LOG.md` and `docs/logs/`      |
+| Closed work                         | `docs/archive/`                |
 
 ## Criteria for a reliable iteration
 

@@ -1,84 +1,94 @@
 # HANDOFF — portfolio-management
 
 **Slug:** `portfolio-management` · **Status:** `active`
-**Updated:** 2026-12-29 · **Session:** foundation
-**Branch / base:** `main` · **Repos:** `MatiAlevMe/portfolio-management`
+**Updated:** 2026-12-29 · **Session:** implementation
+**Branch / base:** `feat/portfolio-management` → `main` · **Repos:** `MatiAlevMe/portfolio-management`
 
 ## Goal
 
-Ship a public portfolio management module with a tested rebalancing algorithm and documented
-reasoning, as the take-home for the Fintual application.
+Ship a public portfolio management module with a tested rebalancing algorithm and documented reasoning,
+as the take-home for the Fintual application.
 
 ## Current state
 
-- **Git:** repository created from `work-slug-template` (`4db0b6e`); foundation commit on `main`.
-- **Documentation:** `AGENTS.md`, README, docs map, context, roadmap, templates and the slug exist.
-- **Decisions:** D1–D16 closed; see `PLAN.md`.
-- **Immediate pending:** tooling and the domain library, in a worktree.
-- **Pending authorization:** push to `origin` and creation of subsequent commits on the remote.
+- **Git:** foundation commit on `main`; the module, tests, docs and CI are committed on
+  `feat/portfolio-management` and integrated locally.
+- **Documentation:** complete for the MVP; specification, ADRs, domain contract, guides, `LOG.md` and
+  the curated transcript are present.
+- **Decisions:** D1–D16 closed; the allocation sum is exact `10000` basis points.
+- **Immediate pending:** publish the branch and confirm a green CI run.
+- **Pending authorization:** `git push` to `origin`.
 
 ### Phase status
 
-| Phase | Status | Note |
-|---|---|---|
-| M0 Foundation | done | Template adapted on `main` |
-| M1 Domain | pending | Starts in a worktree |
-| M2 Rebalancing | pending | — |
-| M3 Documentation and CI | pending | — |
-| M4 Web UI | pending | After submission |
+| Phase                   | Status  | Note                            |
+| ----------------------- | ------- | ------------------------------- |
+| M0 Foundation           | done    | Template adapted on `main`      |
+| M1 Domain               | done    | Six modules, typed errors       |
+| M2 Rebalancing          | done    | Two-pass funding, 51 tests      |
+| M3 Documentation and CI | done    | Docs complete; workflow added   |
+| M4 Web UI               | pending | Deferred until after submission |
 
 ### Dated debt
 
-| Debt | Review | Owner | Closure criterion |
-|---|---|---|---|
-| None | — | `MatiAlevMe` | — |
+| Debt                       | Review               | Owner        | Closure criterion                      |
+| -------------------------- | -------------------- | ------------ | -------------------------------------- |
+| Green CI run on the remote | After the first push | `MatiAlevMe` | A workflow run shows success on `main` |
 
 ## Completed in this session
 
-- Created the public repository from the template and cloned it locally.
-- Configured the local identity with the GitHub noreply address.
-- Rewrote `AGENTS.md` with the verbatim assignment and the repository rules.
-- Translated the templates and module maps to English; added `docs/adr/` as the documented exception.
-- Removed the unused template modules and the example slug.
+- Created the repository from the template and configured the local identity.
+- Implemented the domain library, the rebalancing algorithm and the CLI demo.
+- Wrote 51 tests, including the funding case that a single flooring pass gets wrong.
+- Wrote the specification, six ADRs, the domain contract, the guides and the log; curated the session
+  transcript.
+- Added the CI workflow.
 
-**Not touched:** the hub, the template, any remote branch with content, and any dependency.
+**Not touched:** the coordination repository, the template repository, any other project, any dependency
+outside the dev toolchain.
 
 ## Real verification
 
-| Verification | Result |
-|---|---|
-| `gh repo create` from `work-slug-template` | Succeeded; repository is public |
-| `git config --local --get user.email` | `70733014+MatiAlevMe@users.noreply.github.com` |
-| Local commit on `main` | See `git log` |
+| Verification                  | Result                                             |
+| ----------------------------- | -------------------------------------------------- |
+| `npm run lint`                | Passed, no findings                                |
+| `npm run typecheck`           | Passed, `tsc --noEmit` clean                       |
+| `npm run format:check`        | Passed                                             |
+| `npm test`                    | 7 files, 51 tests passed                           |
+| `npm run build`               | Passed, `dist/` generated                          |
+| `npm run demo`                | Printed the 40/60 recommendation, residual `$0.00` |
+| Relative links in Markdown    | Checked with a script, no broken links             |
+| `PLAN.md` / `HANDOFF.md` size | 154 / 100 lines, inside the limits                  |
 
-**Not verified:** the toolchain gate does not exist yet; it becomes available in M1.
+**Not verified:** the CI workflow has never run on GitHub; it is unverified until the first push.
 
 ## Known issues and blockers
 
-1. The bootstrap exception to the worktree rule is documented but not yet exercised for M1.
+1. Publication requires explicit authorization.
+2. The worktree must be removed and the branch deleted after publishing.
 
 ## Next action
 
-`[manual: user]` — none.
+`[manual: user]` — authorize `git push` of `main` to `origin`, which publishes the take-home.
 
-`[agent]` — create the worktree `feat/portfolio-management`, move the session inside, and add the
-toolchain with a green fast gate.
+`[agent]` — after authorization, push `main`, watch the workflow run and record the result in this
+handoff.
 
 ## Pending acceptance criteria
 
-- [ ] Fast gate green in the worktree.
-- [ ] Domain and rebalancing tests cover every rule in `docs/domains/portfolio/rebalancing.md`.
-- [ ] Specification with the verbatim assignment committed.
-- [ ] Six ADRs committed.
-- [ ] `LOG.md` and the curated transcript committed.
-- [ ] CI run green on the branch and on `main`.
+- [x] Fast gate green in the worktree.
+- [x] Domain and rebalancing tests cover every rule in `docs/domains/portfolio/rebalancing.md`.
+- [x] Specification with the verbatim assignment committed.
+- [x] Six ADRs committed.
+- [x] `LOG.md` and the curated transcript committed.
+- [ ] CI run green on `main`.
 
 ## Continuation prompt
 
 ```text
 Read `AGENTS.md`, `docs/README.md` and `docs/work/portfolio-management/HANDOFF.md`.
-Manual action: none.
-Agent action: continue with the first unchecked acceptance criterion in the handoff.
+Manual action: authorize the push if it has not been done.
+Agent action: push `main`, confirm the CI run and record the result in this handoff.
 If the prompt and the handoff disagree, the handoff wins.
 ```
 

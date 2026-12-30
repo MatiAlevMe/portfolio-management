@@ -25,16 +25,33 @@ npm run demo
 
 Requirements: Node 22 (see `.nvmrc`), npm.
 
+## Demo output
+
+`npm run demo` builds a synthetic portfolio that holds 10 META and 20 AAPL against a 40/60 target:
+
+```text
+Portfolio rebalance
+
+Total value: $10,000.00
+
+Symbol  Held  Price    Value      Current  Target  Delta       Action
+AAPL    20    $250.00  $5,000.00  50.00%   60.00%  +$1,000.00  BUY 4 shares
+META    10    $500.00  $5,000.00  50.00%   40.00%  -$1,000.00  SELL 2 shares
+
+Sales: $1,000.00 | Purchases: $1,000.00 | Residual: $0.00
+Status: actions-required
+```
+
 ## Design at a glance
 
-| Concept | Responsibility |
-|---|---|
-| `Money` | Immutable amount in integer cents of a single currency |
-| `Stock` | A security and its last known price |
-| `Position` | A stock plus the number of shares held |
-| `Allocation` | A target weight for a symbol, in basis points |
-| `Portfolio` | Positions, allocations, totals and current weights |
-| `rebalance` | Pure function that computes target values, deltas and trades |
+| Concept      | Responsibility                                               |
+| ------------ | ------------------------------------------------------------ |
+| `Money`      | Immutable amount in integer cents of a single currency       |
+| `Stock`      | A security and its last known price                          |
+| `Position`   | A stock plus the number of shares held                       |
+| `Allocation` | A stock and its target weight in basis points                |
+| `Portfolio`  | Positions, allocations, totals and current weights           |
+| `rebalance`  | Pure function that computes target values, deltas and trades |
 
 Weights are basis points (`4000` = 40.00%) so that allocation arithmetic never touches floating point
 rounding. Target values are floored; the uninvested remainder is reported instead of hidden.

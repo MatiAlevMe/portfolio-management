@@ -21,14 +21,14 @@
 ### Phase status
 
 | Phase | Status | Note |
-|---|---|---|
-| ... | ... | ... |
+| ----- | ------ | ---- |
+| ...   | ...    | ...  |
 
 ### Dated debt
 
-| Debt | Review | Owner | Closure criterion |
-|---|---|---|---|
-| ... | ... | `<OWNER>` | ... |
+| Debt | Review | Owner     | Closure criterion |
+| ---- | ------ | --------- | ----------------- |
+| ...  | ...    | `<OWNER>` | ...               |
 
 ## Completed in this session
 
@@ -39,8 +39,8 @@
 ## Real verification
 
 | Verification | Result |
-|---|---|
-| ... | ... |
+| ------------ | ------ |
+| ...          | ...    |
 
 **Not verified:** ...
 

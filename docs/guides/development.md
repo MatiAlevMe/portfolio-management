@@ -16,16 +16,16 @@ the change that required it.
 
 ## Commands
 
-| Command | What it does |
-|---|---|
-| `npm run lint` | oxlint over `src` and `tests` |
-| `npm run typecheck` | `tsc --noEmit` with the strict configuration |
-| `npm test` | Vitest, single run |
-| `npm run test:watch` | Vitest in watch mode |
-| `npm run format:check` | Prettier check |
-| `npm run format` | Prettier write |
-| `npm run build` | `tsc -p tsconfig.build.json` into `dist/` |
-| `npm run demo` | Runs the CLI demo with `tsx` |
+| Command                | What it does                                 |
+| ---------------------- | -------------------------------------------- |
+| `npm run lint`         | oxlint over `src` and `tests`                |
+| `npm run typecheck`    | `tsc --noEmit` with the strict configuration |
+| `npm test`             | Vitest, single run                           |
+| `npm run test:watch`   | Vitest in watch mode                         |
+| `npm run format:check` | Prettier check                               |
+| `npm run format`       | Prettier write                               |
+| `npm run build`        | `tsc -p tsconfig.build.json` into `dist/`    |
+| `npm run demo`         | Runs the CLI demo with `tsx`                 |
 
 ## Gates
 

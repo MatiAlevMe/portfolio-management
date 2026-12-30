@@ -13,18 +13,22 @@ At the same time, a summary alone could be read as a reconstruction rather than 
 ## Decision
 
 Keep two artifacts: `LOG.md`, a curated chronological record of the meaningful exchanges, and
-`docs/logs/`, which holds the real transcript exported with `opencode session export <id> --sanitize`,
-converted by `scripts/export-log.mjs` and reviewed by a human before commit. `LOG.md` states the last
-session it covers and never claims completeness beyond it.
+`docs/logs/`, which holds the real transcript exported with `opencode session export <id>`, converted by
+`scripts/export-log.mjs` and reviewed by a human before commit. `LOG.md` states the last session it
+covers and never claims completeness beyond it.
+
+The export uses no `--sanitize` flag: on OpenCode v2.7.0 that flag replaces every message with a
+redaction marker, which leaves nothing to review. Privacy is enforced by curation, not by the export
+tool.
 
 ## Alternatives considered
 
-| Alternative | Why it was not chosen |
-|---|---|
-| Only the refined log | Clean, but weaker evidence that the conversations were shared |
-| Only the raw export | Faithful, but leaks private context and includes pages of tool output |
-| Automatic capture with a plugin | Reliable for future messages, but new infrastructure, a moving part to debug and a privacy risk on every commit |
-| Commit the OpenCode database or JSON as-is | Unreadable for a reviewer and outside the documented format |
+| Alternative                                | Why it was not chosen                                                                                           |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Only the refined log                       | Clean, but weaker evidence that the conversations were shared                                                   |
+| Only the raw export                        | Faithful, but leaks private context and includes pages of tool output                                           |
+| Automatic capture with a plugin            | Reliable for future messages, but new infrastructure, a moving part to debug and a privacy risk on every commit |
+| Commit the OpenCode database or JSON as-is | Unreadable for a reviewer and outside the documented format                                                     |
 
 ## Consequences
 

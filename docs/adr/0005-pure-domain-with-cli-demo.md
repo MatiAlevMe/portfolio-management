@@ -17,12 +17,12 @@ a rebalance table. The domain is exported from `src/index.ts` so a future UI can
 
 ## Alternatives considered
 
-| Alternative | Why it was not chosen |
-|---|---|
+| Alternative                           | Why it was not chosen                                                                                         |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | Web UI with React and Vite in the MVP | Highest visual impact, but hours of work unrelated to the algorithm, and a build step the reviewer must trust |
-| Library and tests only | Cleanest, but the reviewer has to read test output to see the behaviour |
-| Notebook or script | Fast to write, poor structure and no reusable API |
-| HTTP API | Adds a server, ports and error mapping for a computation that is a pure function |
+| Library and tests only                | Cleanest, but the reviewer has to read test output to see the behaviour                                       |
+| Notebook or script                    | Fast to write, poor structure and no reusable API                                                             |
+| HTTP API                              | Adds a server, ports and error mapping for a computation that is a pure function                              |
 
 ## Consequences
 

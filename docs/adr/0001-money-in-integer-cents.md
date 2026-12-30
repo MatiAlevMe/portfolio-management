@@ -17,11 +17,11 @@ single currency (`USD`). Arithmetic happens only between amounts of the same cur
 
 ## Alternatives considered
 
-| Alternative | Why it was not chosen |
-|---|---|
-| `number` in dollars | Rounding drift accumulates across totals, deltas and share division; the failure is silent |
-| `decimal.js` or `big.js` | Correct, but a new dependency and an API surface for a problem integer cents already solves |
-| `BigInt` everywhere | Safe, but it complicates formatting, comparison and JSON output, and cents fit comfortably in a safe integer |
+| Alternative              | Why it was not chosen                                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `number` in dollars      | Rounding drift accumulates across totals, deltas and share division; the failure is silent                   |
+| `decimal.js` or `big.js` | Correct, but a new dependency and an API surface for a problem integer cents already solves                  |
+| `BigInt` everywhere      | Safe, but it complicates formatting, comparison and JSON output, and cents fit comfortably in a safe integer |
 
 ## Consequences
 

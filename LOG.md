@@ -1,84 +1,77 @@
 # LOG — portfolio-management
 
-Chronological record of the conversations that produced this repository. It is a requirement of the
-assignment: the evaluator asked for the conversations to be shared.
+Chronological record of the conversations that produced this repository. The evaluator explicitly asked
+for the conversations to be shared, so this file is part of the deliverable.
 
-**Coverage:** sessions up to 2026-12-29 (session 2). Nothing beyond that date is recorded here.
+**Coverage:** one session, 2026-12-29 (planning) and 2026-12-29/30 UTC (implementation). Messages after
+the export are not recorded here; the next session appends its own entry.
 
-**How to read it:** each entry refines a real exchange without pasting it verbatim. Confirmed decisions
-are separated from suggestions and open questions. The sanitized transcripts, when included, live in
-[`docs/logs/`](docs/logs/). The mechanism is described in
+**How to read it:** each entry refines a real exchange instead of pasting it. Confirmed decisions are
+separated from suggestions and open questions. The faithful transcript is
+[`docs/logs/2026-12-29-session-01.md`](docs/logs/2026-12-29-session-01.md); the mechanism is described in
 [`docs/guides/logging.md`](docs/guides/logging.md).
 
 ---
 
 ## Session 1 — 2026-12-29 · Planning
 
-**Context:** the user was preparing the Fintual take-home and wanted a plan before writing code.
+**Context:** the user was preparing a take-home assignment and wanted a plan before writing code.
 
 ### User intervention
 
 The user provided the assignment verbatim and asked for an interactive planning session: investigate the
 existing template and repository conventions, translate the assignment into requirements, design the
-domain and the rebalancing algorithm, and produce a plan that could later be executed. The user
-explicitly asked to keep the session in planning mode, to ask every necessary decision through the
-question tool, and to consider using a worktree and a draft plan file.
+domain and the rebalancing algorithm, and produce a plan that could later be executed. The user asked to
+stay in planning mode, to ask every necessary decision through the question tool, and to consider using a
+worktree and a draft plan file.
 
 ### Assistant response
 
 The assistant inspected the available material before asking anything:
 
-- `MatiAlevMe/work-slug-template` (`4db0b6e`, public, template, MIT) is a stack-agnostic documentation
-  and workflow template with `AGENTS.md`, an evergreen document set, work slugs, templates and optional
-  modules. It contains no code, no CI and no dependencies.
-- `MatiAlevMe/portfolio-management` did not exist.
-- The worktree rule already exists in both the template and the owner's hub rules, but neither defines
-  how to start a repository that has no commits yet.
-- OpenCode can export a session as JSON with `opencode session export <id> --sanitize`, which makes a
-  faithful conversation record possible.
-- The hub already tracks Fintual as a target company and records take-homes in its job-search slug.
-
-The assistant reported that a full application with a web UI, CI/CD and browser tests does not fit the
-evaluator's stated one-hour budget, and proposed separating a minimal deliverable from a later UI
-extension.
+- The documentation template used by the organization is stack-agnostic: `AGENTS.md`, an evergreen
+  document set, work slugs, templates and optional modules. It contains no code, no CI and no
+  dependencies.
+- The target repository did not exist yet.
+- The worktree rule already exists in the template and in the private coordination rules, but neither
+  defines how to start a repository that has no commits.
+- OpenCode can export a session as JSON, which makes a faithful conversation record possible.
+- A full application with a web UI, CI/CD and browser tests does not fit the evaluator's stated
+  one-hour budget.
 
 ### Questions and answers
 
-| Question | Answer |
-|---|---|
-| Purpose and visibility | Public repository, portfolio piece for technical review |
-| Stack | TypeScript, Node 22, Vitest |
-| Where the canonical work slug lives | Inside the repository; the hub does not index it |
-| Hub footprint | One entry in the job-search slug, made when applying |
-| Bootstrap versus worktree rule | Foundation commit on `main`, then a worktree for the implementation |
-| Share quantities | Whole shares, with the residual reported |
-| Cash | No cash; allocations sum to 100% |
-| Conversation record | Curated `LOG.md` plus sanitized transcripts |
-| Documentation language | English |
-| Money | Integer cents, single currency |
-| Allocation rules | Strict; a holding without a target is sold to 0% |
-| Delivery scope | Minimal module first; web UI afterwards |
-| UI stack, if built | React, Vite, Tailwind |
-| CI/CD | Basic CI; no deployment |
-| Gates | Fast per unit, full before `main`; no coverage threshold |
-| Phases | One slug with phases |
-| Deadline | None |
-| ADRs | Extensive, in `docs/adr/`, as an explicit exception to the template |
-| Specification location | `docs/plans/` plus the slug plan |
-| Application record | Manual, when the repository link is submitted |
+| Question                            | Answer                                                               |
+| ----------------------------------- | -------------------------------------------------------------------- |
+| Purpose and visibility              | Public repository, portfolio piece for technical review              |
+| Stack                               | TypeScript, Node 22, Vitest                                          |
+| Where the canonical work slug lives | Inside the repository; the coordination repository does not index it |
+| Coordination footprint              | One entry in the private job-search record, made when applying       |
+| Bootstrap versus worktree rule      | Foundation commit on `main`, then a worktree for the implementation  |
+| Share quantities                    | Whole shares, with the residual reported                             |
+| Cash                                | No cash; allocations sum to 100%                                     |
+| Conversation record                 | Curated `LOG.md` plus sanitized transcripts                          |
+| Documentation language              | English                                                              |
+| Money                               | Integer cents, single currency                                       |
+| Allocation rules                    | Strict; a holding without a target is sold to 0%                     |
+| Delivery scope                      | Minimal module first; web UI afterwards                              |
+| UI stack, if built                  | React, Vite, Tailwind                                                |
+| CI/CD                               | Basic CI; no deployment                                              |
+| Gates                               | Fast per unit, full before `main`; no coverage threshold             |
+| Phases                              | One slug with phases                                                 |
+| Deadline                            | None                                                                 |
+| ADRs                                | Extensive, in `docs/adr/`, as an explicit exception to the template  |
+| Specification location              | `docs/plans/` plus the slug plan                                     |
+| Application record                  | Manual, when the repository link is submitted                        |
 
-### Decisions
+### Proposal withdrawn
 
-D1–D16 are recorded in [`docs/work/portfolio-management/PLAN.md`](docs/work/portfolio-management/PLAN.md).
+The assistant proposed a pointer row in the private coordination repository's work index. The user
+rejected it: that index maps the repository's own open slugs, and a row for a slug owned elsewhere would
+duplicate state. The assistant checked the ownership rule and withdrew the proposal. The repository owns
+its slug; the coordination repository keeps only the job-search record.
 
-### Assistant proposal accepted with adjustments
-
-The assistant first proposed a pointer row in the hub's work index. The user rejected it on the grounds
-that the index maps the hub's own open slugs and that a row for a slug owned by another repository would
-duplicate state. The assistant verified the claim against the hub's own ownership rule and withdrew the
-proposal: the repository owns its slug and the hub keeps only the job-search record.
-
-### Open questions at the end of the session
+### Open questions
 
 - Whether the web UI is published or kept local.
 - Whether a second demo scenario is added.
@@ -86,7 +79,7 @@ proposal: the repository owns its slug and the hub keeps only the job-search rec
 
 ---
 
-## Session 2 — 2026-12-29 · Implementation
+## Session 1 (continued) — 2026-12-29 · Implementation
 
 **Context:** the user approved the plan and the scope and moved the session to build mode.
 
@@ -99,9 +92,31 @@ in force, and to record any decision that needed confirmation.
 
 ### Assistant response
 
-The assistant created the public repository from the template, configured the local identity, adapted
-the documentation to English, wrote the specification with the verbatim assignment, the six ADRs, the
-domain contract, the development and logging guides, and this log. The implementation of the module,
-its tests, the CLI demo and CI continued in a worktree, following the repository's Git rules.
+- Created the public repository from the documentation template and configured the local identity with
+  the GitHub noreply address.
+- Adapted the documentation to English: rules, map, context, roadmap, templates, specification with the
+  verbatim assignment, six ADRs, the domain contract, and development and logging guides.
+- Documented the bootstrap exception: a repository without commits cannot have a worktree, so the
+  foundation commit happens once on `main`, and every later unit works in a worktree.
+- Implemented the pure domain library: `Money`, `Stock`, `Position`, `Allocation`, `Portfolio` and the
+  rebalancing function, with typed errors.
+- Wrote the test suite and the CLI demo.
 
-*This entry is completed at the end of the session, before the handoff is closed.*
+### Technical issues found and resolved
+
+| Issue                                                                                                | Resolution                                                                                         |
+| ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| The first algorithm floored each side independently, so purchases could exceed the proceeds of sales | Two passes: size the sales, then fill purchases by largest underweight until the cash is exhausted |
+| `opencode session export --sanitize` redacts every message                                           | Export without the flag and curate by hand before committing                                       |
+
+### Confirmed decisions
+
+D1–D16, recorded in [`docs/work/portfolio-management/PLAN.md`](docs/work/portfolio-management/PLAN.md).
+One refinement: the allocation-sum tolerance was reduced from ±0.01% to an exact `10000` basis points,
+because in integer basis-point space the smallest deviation is already representable and any tolerance
+would break the funding invariant.
+
+### Pending
+
+- Push to the remote and confirm the CI run: both require explicit authorization.
+- The web UI, deferred until after submission.

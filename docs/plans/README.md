@@ -8,6 +8,6 @@
 
 A spec is not a progress board. State lives in the active slug's handoff.
 
-| Spec | Topic |
-|---|---|
+| Spec                                                         | Topic                                                     |
+| ------------------------------------------------------------ | --------------------------------------------------------- |
 | [`2026-12-29-portfolio-mvp.md`](2026-12-29-portfolio-mvp.md) | MVP scope, the verbatim assignment and the business rules |
