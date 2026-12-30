@@ -143,8 +143,9 @@ Rules:
 Evergreen documents never carry state. Concrete paths of `docs/work/<slug>/` and `docs/archive/` live
 only in `docs/README.md`.
 
-Documentation language is English, including code comments and commit messages written for this repo.
-Conversation with the user may happen in Spanish; the logged record stays in English.
+Documentation language is English, including code comments and the committed documents. Commit messages
+are written in Spanish, as the rest of the organization's history; conversation with the user may happen
+in either language. The logged record stays in English.
 
 ## 8. Reasoning and comments
 
