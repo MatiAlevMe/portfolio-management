@@ -3,7 +3,7 @@
 Records published changes or changes ready to publish. It is not a work board: state lives in the
 active slug's handoff and history lives here.
 
-## Ready to publish — 2026-12-31 · CI action majors
+## Published — 2026-12-31 · CI action majors
 
 ### Changed
 
@@ -21,8 +21,9 @@ active slug's handoff and history lives here.
   None applies here: the runner is GitHub-hosted `ubuntu-latest`, the workflow triggers only on `push`
   and `pull_request`, no step uses git credentials and caching is explicit.
 - CI run `52900360753` on `chore/ci-action-majors`: fast gate and Chromium smoke green, with no runtime
-  deprecation warning in either job.
-- The bump commit touches only the workflow; documentation travels in a second commit.
+  deprecation warning in either job. Run `52962744863` on `main` after the fast-forward: both jobs green.
+- The bump commit touches only the workflow; documentation travels in a second commit. The slug was
+  archived in `docs/archive/ci-action-majors/`.
 
 ## Closed — 2026-12-30 · work slug archived
 

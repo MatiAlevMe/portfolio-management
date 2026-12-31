@@ -3,10 +3,10 @@
 Chronological record of the conversations that produced this repository. The evaluator explicitly asked
 for the conversations to be shared, so this file is part of the deliverable.
 
-**Coverage:** sessions from 2026-12-29 and 2026-12-30: planning, M4 planning, M4 implementation,
-publication, and the closure of the slug. Only the first has an exported transcript in
-[`docs/logs/`](docs/logs/); the later ones are summarized here. Messages after this entry are not recorded
-here; the next session appends its own entry.
+**Coverage:** sessions from 2026-12-29 to 2026-12-31: planning, M4 planning, M4 implementation,
+publication, closure of the first slug, and the CI action-major chore. Only the first has an exported
+transcript in [`docs/logs/`](docs/logs/); the later ones are summarized here. Messages after this entry
+are not recorded here; the next session appends its own entry.
 
 **How to read it:** each entry refines a real exchange instead of pasting it. Confirmed decisions are
 separated from suggestions and open questions. The faithful transcript of the first session is
@@ -276,3 +276,63 @@ to close and archive the slug.
 
 The slug is archived and the repository has no active work. New work starts as its own slug; the roadmap
 keeps the Phase 4 ideas and the carried debt.
+
+---
+
+## Session 4 — 2026-12-31 · CI action majors
+
+**Context:** no slug was active. `main` was clean, level with `origin/main`, with CI green; the only
+pending item was the maintenance debt that `ROADMAP.md` carried from the closed slug.
+
+### User intervention
+
+The user asked the agent to confirm the state of the tree and the remote, then to open a decision on the
+next unit instead of starting work: the carried debt, one Phase 4 idea, or another request. The user chose
+the carried debt, answered the two decisions of the unit, authorized the push of the branch, later
+reported that `npm run web:dev` failed in the primary tree and asked how to exercise the UI and whether the
+README covered it, and finally authorized integration and closure.
+
+### Assistant response
+
+- Read the rules, the roadmap and the archived handoff; verified a clean tree, `main` level with
+  `origin/main` (`0 0`) and CI green, and confirmed the debt was still present in the workflow.
+- Checked the current action majors and their breaking changes against the release notes and the
+  `action.yml` files before proposing a target, instead of assuming the version in the roadmap note.
+- Asked the two decisions, created the worktree (fixing a detached HEAD onto the branch), bumped both
+  actions in the two jobs, and ran the fast and full gates.
+- Pushed the workflow-only commit, read CI green with no runtime warning, then committed the
+  documentation with the observed run and retired the debt from `ROADMAP.md`.
+- Diagnosed the `web:dev` failure as a stale `node_modules` in the primary tree, older than the lockfile:
+  `package.json` and `package-lock.json` already declared the missing packages. Ran `npm ci` there after
+  approval and confirmed the dev server answered `HTTP 200`.
+- Re-ran the full gate on `main`, fast-forwarded, pushed, confirmed CI green, archived the slug and
+  updated the documents.
+
+### Questions and answers
+
+| Question                                                | Answer                                         |
+| ------------------------------------------------------- | ---------------------------------------------- |
+| Which unit should open next?                            | The carried CI action-major debt               |
+| Which major should the actions pin?                     | `@v7` for both                                 |
+| How should the unit be committed?                       | Two commits: workflow only, then documentation |
+| Authorize pushing the branch?                           | Yes                                            |
+| Fix the primary tree's `node_modules`?                  | Yes, run `npm ci`                              |
+| Add a README note about refreshing dependencies?        | No, the README is enough                       |
+| Authorize integration into `main` and closing the slug? | Yes: integrate, close and clean up             |
+
+### Confirmed decisions
+
+- D1 — both actions move to `@v7`, the current majors.
+- D2 — the bump commit touches only the workflow; documentation travels in a second commit.
+- D3 — action SHAs are not pinned in this unit; it is a separate decision with its own trade-offs.
+- The README is not changed: `npm ci` is already part of the quickstart.
+
+### Suggestions and open items
+
+- SHA pinning remains a suggestion, recorded as a known limitation, not an approved decision.
+- The `web:dev` failure was a local environment issue: no repository change was made for it.
+
+### Outcome
+
+`main` pins `actions/checkout@v7` and `actions/setup-node@v7`, CI is green with no action runtime warning,
+the debt is gone from `ROADMAP.md`, and the slug is archived. The branch and its worktree were removed.

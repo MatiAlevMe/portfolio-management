@@ -49,6 +49,7 @@ changes and no stable document breaks.
 | Path                            | Slug                   | Closed     |
 | ------------------------------- | ---------------------- | ---------- |
 | `archive/portfolio-management/` | `portfolio-management` | 2026-12-30 |
+| `archive/ci-action-majors/`     | `ci-action-majors`     | 2026-12-31 |
 
 Frozen: read the archived `HANDOFF.md` for the final state, never edit it in place.
 
