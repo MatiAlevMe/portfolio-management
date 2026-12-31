@@ -3,6 +3,27 @@
 Records published changes or changes ready to publish. It is not a work board: state lives in the
 active slug's handoff and history lives here.
 
+## Ready to publish — 2026-12-31 · CI action majors
+
+### Changed
+
+- `.github/workflows/ci.yml` pins `actions/checkout@v7` and `actions/setup-node@v7` in both the `gate`
+  and `Chromium smoke` jobs, replacing `@v4`, which still ran on the Node 20 action runtime and warned on
+  every run. The step inputs did not change: `node-version-file: .nvmrc` and `cache: npm` still exist in
+  both v7 actions.
+- `ROADMAP.md` no longer carries the action-major debt handed over by the archived slug.
+
+### Notes
+
+- Breaking changes were checked against the release notes before choosing the target. `checkout` v5 needs
+  runner `v2.327.1` or newer, v6 moves credentials to a separate file and v7 blocks fork checkout for
+  `pull_request_target` and `workflow_run`. `setup-node` v5 and v6 changed automatic cache detection.
+  None applies here: the runner is GitHub-hosted `ubuntu-latest`, the workflow triggers only on `push`
+  and `pull_request`, no step uses git credentials and caching is explicit.
+- CI run `52900360753` on `chore/ci-action-majors`: fast gate and Chromium smoke green, with no runtime
+  deprecation warning in either job.
+- The bump commit touches only the workflow; documentation travels in a second commit.
+
 ## Closed — 2026-12-30 · work slug archived
 
 ### Changed

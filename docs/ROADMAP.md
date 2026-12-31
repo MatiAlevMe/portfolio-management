@@ -58,8 +58,8 @@ Each idea needs an owner, a scope and a decision before it is committed.
 
 Not a phase: maintenance that outlives a slug. Each item needs its own `chore` when it is picked up.
 
-- Bump `actions/checkout` and `actions/setup-node` majors: CI warns that v4 runs on Node 24. Carried
-  from the closed `portfolio-management` slug; do it in a commit that touches only the workflow.
+- None open. The action-major debt was closed on 2026-12-31 by moving the workflow to
+  `actions/checkout@v7` and `actions/setup-node@v7`.
 
 ## Out of scope for now
 
